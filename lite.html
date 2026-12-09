@@ -2113,19 +2113,75 @@
     }
   });
 
-  // 最新時程數據對照表 (動態載入/查詢)
-  const latestScheduleData = {
-    'ism-mfg': { date: '2026/11/02 (一)', status: 'urgent', text: '11/02 (一) 10:00 AM' },
-    'ism-services': { date: '2026/11/04 (三)', status: 'normal', text: '11/04 (三) 10:00 AM' },
-    'adp': { date: '2026/11/04 (三)', status: 'normal', text: '11/04 (三) 08:30 AM' },
-    'nfp': { date: '2026/11/06 (五)', status: 'urgent', text: '11/06 (五) 08:30 AM' },
-    'earnings-fin': { date: '2027/01/15 (五)', status: 'done', text: '已結束 · 下季 01/15' },
-    'cpi': { date: '2026/11/12 (四)', status: 'normal', text: '11/12 (四) 08:30 AM' },
-    'fomc': { date: '2026/10/28 (三)', status: 'urgent', text: '10/28 決議 (10/29 02:00)' },
-    'earnings-tech': { date: '2026/10/28 (三)', status: 'urgent', text: '10/28 盤後 (MSFT/META)' },
-    'gdp': { date: '2026/10/29 (四)', status: 'urgent', text: '10/29 (四) 08:30 AM' },
-    'pce': { date: '2026/10/30 (五)', status: 'urgent', text: '10/30 (五) 08:30 AM' }
+  // 官方已公布時程表 (依目前時間自動篩選「下一次尚未公布/尚未開會」之最近一場；若已無後續公布則顯示尚未公布)
+  const scheduleCalendars = {
+    // 聯準會 FOMC 利率決議官方時程 (federalreserve.gov，美東 14:00 公布；冬令 UTC-5 為台灣隔日 03:00，夏令 UTC-4 為隔日 02:00)
+    'fomc': [
+      { iso: '2026-10-28T14:00:00-04:00', text: '10/28 決議 (10/29 02:00)' },
+      { iso: '2026-12-09T14:00:00-05:00', text: '12/09 決議 (12/10 03:00)' },
+      { iso: '2027-01-27T14:00:00-05:00', text: '2027/01/27 決議 (01/28 03:00)' },
+      { iso: '2027-03-17T14:00:00-04:00', text: '2027/03/17 決議 (03/18 02:00)' },
+      { iso: '2027-04-28T14:00:00-04:00', text: '2027/04/28 決議 (04/29 02:00)' },
+      { iso: '2027-06-09T14:00:00-04:00', text: '2027/06/09 決議 (06/10 02:00)' },
+      { iso: '2027-07-28T14:00:00-04:00', text: '2027/07/28 決議 (07/29 02:00)' },
+      { iso: '2027-09-15T14:00:00-04:00', text: '2027/09/15 決議 (09/16 02:00)' },
+      { iso: '2027-11-17T14:00:00-05:00', text: '2027/11/17 決議 (11/18 03:00)' },
+      { iso: '2028-01-26T14:00:00-05:00', text: '2028/01/26 決議 (01/27 03:00)' }
+    ],
+    'cpi': [
+      { iso: '2026-12-10T08:30:00-05:00', text: '12/10 (四) 08:30 AM' },
+      { iso: '2027-01-13T08:30:00-05:00', text: '2027/01/13 (三) 08:30 AM' },
+      { iso: '2027-02-11T08:30:00-05:00', text: '2027/02/11 (四) 08:30 AM' }
+    ],
+    'gdp': [
+      { iso: '2026-12-23T08:30:00-05:00', text: '12/23 (三) 08:30 AM (Q3終值)' },
+      { iso: '2027-01-28T08:30:00-05:00', text: '2027/01/28 (四) 08:30 AM (Q4初值)' }
+    ],
+    'pce': [
+      { iso: '2026-12-23T08:30:00-05:00', text: '12/23 (三) 08:30 AM' },
+      { iso: '2027-01-28T08:30:00-05:00', text: '2027/01/28 (四) 08:30 AM' }
+    ],
+    'ism-mfg': [
+      { iso: '2027-01-04T10:00:00-05:00', text: '2027/01/04 (一) 10:00 AM' },
+      { iso: '2027-02-01T10:00:00-05:00', text: '2027/02/01 (一) 10:00 AM' }
+    ],
+    'ism-services': [
+      { iso: '2027-01-06T10:00:00-05:00', text: '2027/01/06 (三) 10:00 AM' },
+      { iso: '2027-02-03T10:00:00-05:00', text: '2027/02/03 (三) 10:00 AM' }
+    ],
+    'adp': [
+      { iso: '2027-01-06T08:30:00-05:00', text: '2027/01/06 (三) 08:30 AM' },
+      { iso: '2027-02-03T08:30:00-05:00', text: '2027/02/03 (三) 08:30 AM' }
+    ],
+    'nfp': [
+      { iso: '2027-01-08T08:30:00-05:00', text: '2027/01/08 (五) 08:30 AM' },
+      { iso: '2027-02-05T08:30:00-05:00', text: '2027/02/05 (五) 08:30 AM' }
+    ],
+    'earnings-fin': [
+      { iso: '2027-01-15T07:00:00-05:00', text: '2027/01/15 (五) 盤前' }
+    ],
+    'earnings-tech': [
+      { iso: '2027-01-27T16:00:00-05:00', text: '2027/01/27 盤後 (MSFT/META)' }
+    ]
   };
+
+  // 依據當下時間自動找出「下一次」尚未過期的會議 / 數據發布時程
+  function getNextUpcomingSchedule(itemKey, now = new Date()) {
+    const list = scheduleCalendars[itemKey];
+    if (!list || list.length === 0) {
+      return { status: 'normal', text: '尚未公布（請查官網）' };
+    }
+    const nextEvent = list.find(ev => new Date(ev.iso) > now);
+    if (!nextEvent) {
+      return { status: 'normal', text: '尚未公布（請查官網）' };
+    }
+    const diffMs = new Date(nextEvent.iso) - now;
+    const diffDays = diffMs / (1000 * 60 * 60 * 24);
+    return {
+      status: diffDays <= 7 ? 'urgent' : 'normal',
+      text: nextEvent.text
+    };
+  }
 
   // 查詢最新時程功能
   function queryLatestSchedule() {
@@ -2136,10 +2192,11 @@
     btn.disabled = true;
 
     setTimeout(() => {
+      const now = new Date();
       document.querySelectorAll('tr[data-item]').forEach(row => {
         const itemKey = row.getAttribute('data-item');
         const cell = row.querySelector('.schedule-cell');
-        const info = latestScheduleData[itemKey];
+        const info = getNextUpcomingSchedule(itemKey, now);
         if (info && cell) {
           const badgeClass = info.status === 'urgent' ? 'schedule-badge urgent' : 
                              (info.status === 'done' ? 'schedule-badge done' : 'schedule-badge');
