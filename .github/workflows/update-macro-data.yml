@@ -1,0 +1,37 @@
+name: Update US Macro Data
+
+on:
+  schedule:
+    # 每日台北時間 07:30（UTC 23:30）自動查核 FRED 官方最新美國總經數據
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-macro:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest US macro data from FRED
+        run: python scripts/update_us_macro.py
+
+      - name: Commit and push if updated
+        run: |
+          if [ -n "$(git status --porcelain data/us_macro_latest.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/us_macro_latest.json
+            git commit -m "chore(data): auto-update US macro latest data ($(date -u +'%Y-%m-%d'))"
+            git push
+          else
+            echo "No data changes to commit."
+          fi
