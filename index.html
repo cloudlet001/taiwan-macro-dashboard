@@ -1032,6 +1032,502 @@
       border-radius: 4px;
     }
 
+  
+    /* === 模組 B: 領先/同步/落後屬性標籤 & 導讀折疊 === */
+    .lead-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 5px;
+      vertical-align: middle;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .lead-tag.lead {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .lead-tag.coinc {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .lead-tag.lag {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .how-to-read {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .how-to-read strong { color: var(--accent); white-space: nowrap; }
+    .guide-fold {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 14px;
+    }
+    .guide-fold summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fbbf24;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .guide-fold summary::-webkit-details-marker { display: none; }
+    .guide-fold summary::after {
+      content: "展開 ▾";
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .guide-fold[open] summary::after { content: "收合 ▴"; }
+    .guide-fold-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .guide-fold-body ul { margin: 0; padding-left: 18px; }
+    .guide-fold-body li { margin-bottom: 6px; }
+    .guide-fold-body li:last-child { margin-bottom: 0; }
+    .guide-fold-body b { color: var(--text); }
+
+    /* === 模組 C: 閱讀輔助工具列 (字體大小 + 深淺主題) === */
+    .ux-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+    }
+    .ux-btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .ux-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .ux-btn:hover { color: var(--text); background: rgba(56, 189, 248, 0.12); }
+    .ux-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .ux-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    /* 字體縮放等級 */
+    html[data-size="sm"] { font-size: 14px; }
+    html[data-size="md"] { font-size: 16px; }
+    html[data-size="lg"] { font-size: 18px; }
+    html[data-size="lg"] th, html[data-size="lg"] td { font-size: 15px; }
+    html[data-size="lg"] .card-desc, html[data-size="lg"] .data-analysis { font-size: 14px; }
+    html[data-size="sm"] th, html[data-size="sm"] td { font-size: 12.5px; }
+
+    /* 淺色主題 (Light Mode) */
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --code-bg: #f8fafc;
+      --tag-bg: #e0f2fe;
+    }
+    html[data-theme="light"] header {
+      background: linear-gradient(135deg, #ffffff, #e2e8f0);
+    }
+    html[data-theme="light"] .tabs-wrapper {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .tab-btn:hover { color: #0f172a; }
+    html[data-theme="light"] .tab-btn.active { background: rgba(2, 132, 199, 0.08); }
+    html[data-theme="light"] th { background: #e2e8f0; color: #0369a1; }
+    html[data-theme="light"] .card-title,
+    html[data-theme="light"] .data-val,
+    html[data-theme="light"] .antifragile-title { color: #0f172a; }
+    html[data-theme="light"] .tw-roadmap-box,
+    html[data-theme="light"] .us-roadmap-box,
+    html[data-theme="light"] .tactical-box,
+    html[data-theme="light"] .m1m2-highlight {
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+    }
+    html[data-theme="light"] .phase-col,
+    html[data-theme="light"] .step-badge-card,
+    html[data-theme="light"] .m1m2-card,
+    html[data-theme="light"] .antifragile-chart-box {
+      background: #f8fafc;
+    }
+    html[data-theme="light"] .step-label,
+    html[data-theme="light"] .roadmap-heading { color: #0f172a; }
+    html[data-theme="light"] .ux-controls { background: #f8fafc; }
+    html[data-theme="light"] .ux-btn.active { color: #ffffff; }
+    html[data-theme="light"] .lead-tag.lead { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    html[data-theme="light"] .lead-tag.coinc { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+    html[data-theme="light"] .lead-tag.lag { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    html[data-theme="light"] .guide-fold summary { color: #b45309; }
+    html[data-theme="light"] td.af-lab { background: #e2e8f0; color: #1e293b; }
+    html[data-theme="light"] td.af-a { background: #fef2f2; color: #7f1d1d; }
+    html[data-theme="light"] td.af-b { background: #eff6ff; color: #1e3a8a; }
+    html[data-theme="light"] td.af-c { background: #ecfdf5; color: #064e3b; }
+    html[data-theme="light"] td.af-a b { color: #b91c1c; }
+    html[data-theme="light"] td.af-b b { color: #1d4ed8; }
+    html[data-theme="light"] td.af-c b { color: #047857; }
+    html[data-theme="light"] .sum-card.red-card { background: #fef2f2; color: #7f1d1d; }
+    html[data-theme="light"] .sum-card.blue-card { background: #eff6ff; color: #1e3a8a; }
+    html[data-theme="light"] .sum-card.green-card { background: #ecfdf5; color: #064e3b; }
+    html[data-theme="light"] .sum-card.green-card strong { color: #047857; }
+    html[data-theme="light"] .chapter-top-link { background: #f1f5f9; }
+    html[data-theme="light"] pre { background: #f1f5f9; color: #0f172a; }
+
+    /* ================= 頁籤 5: 總經九環傳導儀表板 (模組 A) ================= */
+    .nr-hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    html[data-theme="light"] .nr-hero {
+      background: linear-gradient(135deg, #ffffff, #f1f5f9);
+      border-color: #bae6fd;
+    }
+    .nr-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .nr-hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .nr-status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nr-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+    .nr-pill.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .nr-pill.hot {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    html[data-theme="light"] .nr-pill.warn { color: #b45309; background: #fef3c7; }
+    html[data-theme="light"] .nr-pill.hot { color: #b91c1c; background: #fee2e2; }
+
+    .nr-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .nr-workspace { grid-template-columns: 1fr; }
+    }
+    .nr-svg-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+    }
+    .nr-svg-wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .nr-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .nr-node { cursor: pointer; transition: opacity 0.25s ease; }
+    .nr-node:hover .nr-node-ring { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7)); }
+    .nr-node.dimmed { opacity: 0.28; }
+    .nr-legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .nr-legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .nr-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      position: sticky;
+      top: 72px;
+    }
+    .nr-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nr-panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .nr-back-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .nr-back-btn:hover { background: rgba(56, 189, 248, 0.12); }
+
+    .nr-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .nr-mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 13px;
+    }
+    html[data-theme="light"] .nr-mini-item { background: #f8fafc; }
+    .nr-mini-item:hover { border-color: var(--accent); transform: translateX(2px); }
+    .nr-mini-left { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); }
+    .nr-mini-right { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .nr-heat-chip {
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      min-width: 44px;
+      text-align: center;
+    }
+    .nr-heat-cool { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .nr-heat-warm { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .nr-heat-hot { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+    html[data-theme="light"] .nr-heat-cool { background: #d1fae5; color: #047857; }
+    html[data-theme="light"] .nr-heat-warm { background: #fef3c7; color: #b45309; }
+    html[data-theme="light"] .nr-heat-hot { background: #fee2e2; color: #b91c1c; }
+
+    /* 雙極熱度尺 (Bipolar Heat Bar) */
+    .nr-bibar-box {
+      margin: 12px 0 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+    }
+    html[data-theme="light"] .nr-bibar-box { background: #f8fafc; }
+    .nr-bibar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .nr-bibar-track {
+      position: relative;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #3b82f6 0%, #10b981 42%, #10b981 58%, #f59e0b 78%, #ef4444 100%);
+    }
+    .nr-bibar-marker {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 6px rgba(0,0,0,0.6);
+    }
+    .nr-detail-kv {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 8px 0;
+    }
+    .nr-detail-kv strong { color: var(--text); }
+    .nr-detail-box {
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.35);
+      color: var(--muted);
+    }
+    html[data-theme="light"] .nr-detail-box { background: #f8fafc; }
+    .nr-detail-box b { color: var(--text); }
+
+    /* 5 大風險傳導情境模擬器 */
+    .nr-scenarios {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+    .nr-scen-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .nr-scen-btn {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    html[data-theme="light"] .nr-scen-btn { background: #f8fafc; }
+    .nr-scen-btn:hover { border-color: var(--accent); }
+    .nr-scen-btn.active {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+    html[data-theme="light"] .nr-scen-btn.active {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .nr-scen-result {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px dashed rgba(239, 68, 68, 0.45);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    html[data-theme="light"] .nr-scen-result { background: #fffbeb; border-color: #f59e0b; }
+    .nr-scen-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .nr-scen-step {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    html[data-theme="light"] .nr-scen-step { background: #fee2e2; color: #b91c1c; }
+    .nr-af-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    html[data-theme="light"] .nr-af-cta { background: #d1fae5; color: #047857; }
+    .nr-af-cta:hover { filter: brightness(1.1); }
+
   </style>
 </head>
 <body>
@@ -1040,6 +1536,15 @@
   <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
     <div class="header-badge">全球總體經濟 (美/台) & AI 投資全攻略</div>
     <a href="lite.html" class="header-lite-btn" title="切換至上一個版本 (精簡無圖式版)">⚡ 精簡版 ↗</a>
+    <div class="ux-controls" title="字體大小與深淺主題切換">
+      <div class="ux-btn-group">
+        <button type="button" class="ux-btn ux-size-btn" data-val="sm" onclick="setFontSize('sm')">小</button>
+        <button type="button" class="ux-btn ux-size-btn active" data-val="md" onclick="setFontSize('md')">中</button>
+        <button type="button" class="ux-btn ux-size-btn" data-val="lg" onclick="setFontSize('lg')">大</button>
+      </div>
+      <span class="ux-divider"></span>
+      <button type="button" id="themeToggleBtn" class="ux-btn" onclick="toggleTheme()">☀️ 淺色</button>
+    </div>
   </div>
   <h1>🌐 全球總體經濟指標觀測站</h1>
   <p class="sub">整合美國核心總經、FOMC、美股財報週、三大市場情緒指標、台灣總經及旗標 F6194 提示詞庫</p>
@@ -1059,6 +1564,9 @@
     </button>
     <button class="tab-btn" onclick="switchTab('antifragile', this)">
       <span>🛡️</span> 脆弱 / 強韌 / 反脆弱商品對照
+    </button>
+    <button class="tab-btn" onclick="switchTab('nine-rings', this)">
+      <span>🔄</span> 總經九環傳導
     </button>
     <div style="margin-left: auto; display: flex; align-items: center; padding-left: 10px;">
       <a href="lite.html" class="version-switch-link" title="切換至上一個版本（精簡表格版）">
@@ -1268,7 +1776,7 @@
       <tbody>
         <tr id="us-row-fomc" data-item="fomc" style="background: rgba(239, 68, 68, 0.08); border-left: 3px solid #ef4444;">
           <td><span class="card-badge red">🌐 核心</span></td>
-          <td><strong>聯準會利率會議 (FOMC)</strong></td>
+          <td><strong>聯準會利率會議 (FOMC)</strong> <span class="lead-tag lead">領先</span></td>
           <td>一年 8 次（多於週三 14:00）</td>
           <td><strong>政策終極裁判</strong>。依據前面所有數據（就業、通膨、GDP）決定升降息與縮表。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1282,7 +1790,7 @@
         </tr>
         <tr id="us-row-cpi" data-item="cpi">
           <td><strong>1</strong></td>
-          <td><strong>CPI 物價指數</strong></td>
+          <td><strong>CPI 物價指數</strong> <span class="lead-tag lag">落後</span></td>
           <td>每月 10 ~ 14 號之間 08:30 AM</td>
           <td><strong>通膨定價核心</strong>。大眾最感同身受的零售通膨，引發市場巨幅震盪。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1296,7 +1804,7 @@
         </tr>
         <tr id="us-row-gdp" data-item="gdp">
           <td><strong>2</strong></td>
-          <td><strong>GDP 國內生產毛額</strong></td>
+          <td><strong>GDP 國內生產毛額</strong> <span class="lead-tag lag">落後</span></td>
           <td>1、4、7、10 月底 08:30 AM</td>
           <td><strong>經濟滯後大盤</strong>。季數據，月底公布初值，用來確認整體經濟擴張步伐。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1310,7 +1818,7 @@
         </tr>
         <tr id="us-row-adp" data-item="adp">
           <td><strong>3</strong></td>
-          <td><strong>ADP 小非農</strong></td>
+          <td><strong>ADP 小非農</strong> <span class="lead-tag lead">領先</span></td>
           <td>非農週的週三 08:30 AM</td>
           <td><strong>就業市場前瞻</strong>。民間機構發布，用來推估官方就業報告的風向。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1324,7 +1832,7 @@
         </tr>
         <tr id="us-row-nfp" data-item="nfp">
           <td><strong>4</strong></td>
-          <td><strong>非農就業數據 (NFP)</strong></td>
+          <td><strong>非農就業數據 (NFP)</strong> <span class="lead-tag coinc">同步</span></td>
           <td>每月第一個週五 08:30 AM</td>
           <td><strong>官方就業核心</strong>。含新增就業與失業率，牽動聯準會政策走向。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1338,7 +1846,7 @@
         </tr>
         <tr id="us-row-ism-mfg" data-item="ism-mfg">
           <td><strong>5</strong></td>
-          <td><strong>ISM 製造業 PMI</strong></td>
+          <td><strong>ISM 製造業 PMI</strong> <span class="lead-tag lead">領先</span></td>
           <td>每月第一個工作日 10:00 AM</td>
           <td><strong>景氣領先指標</strong>。最早開牌，直接反映企業採購經理人對製造業最新看法。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1352,7 +1860,7 @@
         </tr>
         <tr id="us-row-ism-services" data-item="ism-services">
           <td><strong>6</strong></td>
-          <td><strong>ISM 非製造業 PMI</strong></td>
+          <td><strong>ISM 非製造業 PMI</strong> <span class="lead-tag lead">領先</span></td>
           <td>每月第三個工作日 10:00 AM</td>
           <td><strong>服務業動能</strong>。美國內需經濟支柱，評估內需強韌度。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1366,7 +1874,7 @@
         </tr>
         <tr id="us-row-pce" data-item="pce">
           <td><strong>7</strong></td>
-          <td><strong>PCE 物價指數</strong></td>
+          <td><strong>PCE 物價指數</strong> <span class="lead-tag lag">落後</span></td>
           <td>每月下旬（通常是最後一週）08:30 AM</td>
           <td><strong>聯準會通膨終極目標</strong>。涵蓋範圍最廣，是 Fed 最重視的實質通膨定價依據。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1380,7 +1888,7 @@
         </tr>
         <tr id="us-row-earnings-fin" data-item="earnings-fin">
           <td><span class="card-badge gold">📊</span></td>
-          <td><strong>美股財報週（金融開跑）</strong></td>
+          <td><strong>美股財報週（金融開跑）</strong> <span class="lead-tag coinc">同步</span></td>
           <td>每季結束後次月(1、4、7、10)月中 (約10-15號起)</td>
           <td><strong>企業基本面轉折</strong>。大型金融股（JPM、WFC 等）率先開牌，揭開當季美股 EPS 與展望序幕。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1394,7 +1902,7 @@
         </tr>
         <tr id="us-row-earnings-tech" data-item="earnings-tech">
           <td><span class="card-badge gold">📊</span></td>
-          <td><strong>美股財報週（科技巨頭 Mag 7）</strong></td>
+          <td><strong>美股財報週（科技巨頭 Mag 7）</strong> <span class="lead-tag coinc">同步</span></td>
           <td>財報週第三至四週 (通常在月底)</td>
           <td><strong>美股權重定價</strong>。微軟、蘋果、Google 等科技巨頭密集發布財報，主導標普與那指走勢。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1406,8 +1914,61 @@
           </td>
           <td>10 月 28 日 (週三) 盤後預計由微軟 ($MSFT) 等科技巨頭壓軸開牌。</td>
         </tr>
+        <tr id="us-row-spread2y" data-item="spread-2y" style="background: rgba(245, 158, 11, 0.06); border-left: 3px solid #f59e0b;">
+          <td><span class="card-badge red">🛑 煞車</span></td>
+          <td><strong>2Y 美債 − Fed 基準利率</strong> <span class="lead-tag lead">領先</span></td>
+          <td>每日即時交易（債市收盤更新）</td>
+          <td><strong>市場升/降息定價溫度計</strong>。衡量債市預期領先聯準會行動的幅距，逼近 ±100 bp 代表政策壓力極高。</td>
+          <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
+          <td><a href="https://fred.stlouisfed.org/series/DGS2" target="_blank" class="org-link">FRED 2Y 殖利率 ↗</a></td>
+          <td class="data-cell">
+            <div class="data-val">+98.5 bp (熱度 99) <span class="data-tag tag-bear">過熱端警戒</span></div>
+            <p class="data-analysis">2Y 美債殖利率 4.86% 高於基準利率近 100 bp，顯示債市高度警戒通膨黏著與政策緊縮壓力。</p>
+            <div class="data-prev">前月：+64 bp (11/06) · 明顯走闊</div>
+          </td>
+          <td>每日可於 FRED 檢視 DGS2 與 FEDFUNDS 差值，提前預判 FOMC 風向。</td>
+        </tr>
+        <tr id="us-row-hyoas" data-item="hy-oas" style="background: rgba(245, 158, 11, 0.06); border-left: 3px solid #f59e0b;">
+          <td><span class="card-badge red">🛑 煞車</span></td>
+          <td><strong>高收益債利差 (HY OAS)</strong> <span class="lead-tag lead">領先</span></td>
+          <td>每日更新（美東收盤後）</td>
+          <td><strong>信用市場金絲雀</strong>。反映企業再融資成本與違約風險，利差急速擴大往往領先股市暴跌。</td>
+          <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
+          <td><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" class="org-link">FRED HY OAS ↗</a></td>
+          <td class="data-cell">
+            <div class="data-val">3.48% (曾觸 3.77%) <span class="data-tag tag-neutral">借貸趨貴</span></div>
+            <p class="data-analysis">11 月底一度突破 3.5% 警戒門檻，雖仍低於長期均值 (~5.1%)，但企業融資邊際成本已開始上升。</p>
+            <div class="data-prev">警戒線：突破 3.5%–4.0% 須嚴防信用緊縮</div>
+          </td>
+          <td>每日追蹤 ICE BofA 高收益債選擇權調整利差，驗證信用門檻是否收緊。</td>
+        </tr>
+        <tr id="us-row-erp" data-item="erp" style="background: rgba(245, 158, 11, 0.06); border-left: 3px solid #f59e0b;">
+          <td><span class="card-badge red">🛑 煞車</span></td>
+          <td><strong>S&amp;P 500 股票風險溢價 (ERP)</strong> <span class="lead-tag lead">領先</span></td>
+          <td>每日隨美股與 10Y 殖利率變動</td>
+          <td><strong>股債性價比與估值緊繃度</strong>。盈餘殖利率 (E/P) 減 10Y 美債殖利率；溢價越薄，股市對利率衝擊越脆弱。</td>
+          <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
+          <td><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" class="org-link">FRED 10Y 美債 ↗</a></td>
+          <td class="data-cell">
+            <div class="data-val">+0.59 pp (10Y 5.08%) <span class="data-tag tag-bear">安全邊際偏薄</span></div>
+            <p class="data-analysis">S&amp;P 盈餘殖利率 5.67% 減 10Y 美債 5.08%，股債緩衝空間極窄，長債利率再上行將壓抑估值。</p>
+            <div class="data-prev">歷史均值：約 +2.5~3.5 pp · 愈接近 0 愈緊繃</div>
+          </td>
+          <td>當 10Y 美債站上 5% 且 ERP 跌破 1% 時，高估值成長股波動顯著放大。</td>
+        </tr>
       </tbody>
     </table>
+    <details class="guide-fold">
+      <summary>⚠️ 數據判讀防呆：三大常見總經誤判提醒（點擊展開）</summary>
+      <div class="guide-fold-body">
+        <ul>
+          <li><b>誤判 1 — 高收益債利差 (HY OAS)「熱度下降」≠ 風險變低：</b>當利差從極度緊繃的 2.5% 往上走闊到 3.5% 時，雖然遠離「過熱自滿端」，但實質意義是<b>企業借錢變貴、市場開始要求更高風險貼水</b>，需搭配銀行放貸標準 (SLOOS) 一起看。</li>
+          <li><b>誤判 2 — 單月資本財 / 訂單數據劇烈跳動：</b>核心資本財新訂單月增率（MoM）的常態區間僅 0%～+1%，單月大單容易讓指標瞬間衝頂或回落，務必觀察<b>連續 3 個月趨勢</b>而非單月雜訊。</li>
+          <li><b>誤判 3 — 只看單一數據，忽略「領先 vs. 落後」時差：</b>GDP 與核心 PCE 屬於<b>落後指標</b>，當它們轉弱時股市通常早已反應；真正決定轉折的是<b>領先指標</b>（ISM 新訂單、2Y 利率差、HY OAS、ERP）。</li>
+        </ul>
+      </div>
+    </details>
+
 
     <h2 class="section-title">🧮 獨立區塊：市場情緒、風險預測與政策預期指標整合</h2>
     <p class="sub" style="margin-bottom: 15px;">當總經數據開牌引發市場震盪時，華爾街交易員會利用以下三大即時指標評估資金情緒、隱含波動率與升降息機率，作為戰術應變的溫度計：</p>
@@ -2194,6 +2755,65 @@
     </div>
   </div>
 
+
+  <!-- ================= 頁籤 5: 總經九環傳導儀表板 (模組 A) ================= -->
+  <div id="pane-nine-rings" class="tab-pane">
+    <div class="nr-hero">
+      <div class="nr-hero-top">
+        <h2 class="nr-hero-title">🔄 總經九環傳導儀表板（引擎半圈 ①–⑤ vs. 煞車半圈 ⑥–⑨）</h2>
+        <div class="nr-status-pills">
+          <span class="nr-pill">景氣定位：榮景期後段</span>
+          <span class="nr-pill warn">鍊條狀態：打滑 · 中速 (3/6 領先環順轉)</span>
+          <span class="nr-pill hot">煞車半圈均熱：73 (⑦ 利率差 99)</span>
+        </div>
+      </div>
+      <div class="how-to-read" style="margin: 0;">
+        <strong>💡 怎麼看：</strong>
+        <span>把總經想成一條 9 環閉合傳導鍊——<b>左/上「引擎半圈 ①–⑤」</b>推動擴張，<b>右/下「煞車半圈 ⑥–⑨」</b>透過通膨、利率、信用與估值回頭降溫。熱度 <b>0 = 最安全均衡</b>，愈接近 <b>100</b> 代表逼近斷裂（失速端或過熱端）。點擊任一環可檢視診斷與下游傳導。</span>
+      </div>
+    </div>
+
+    <div class="nr-workspace">
+      <!-- 左側：互動式九環 SVG -->
+      <div class="nr-svg-card">
+        <div class="nr-svg-wrap">
+          <svg id="nrSvg" viewBox="0 0 560 560" role="img" aria-label="總經九環互動傳導圖"></svg>
+        </div>
+        <div class="nr-legend">
+          <span><i class="nr-legend-dot" style="background:#10b981;"></i>均衡區 (0–39)</span>
+          <span><i class="nr-legend-dot" style="background:#f59e0b;"></i>偏緊/升溫 (40–74)</span>
+          <span><i class="nr-legend-dot" style="background:#ef4444;"></i>高壓警戒 (75–100)</span>
+          <span><i class="nr-legend-dot" style="background:#38bdf8;"></i>虛線箭頭：⑦→⑨ 利率直壓估值</span>
+        </div>
+      </div>
+
+      <!-- 右側：九環總覽 / 單環診斷卡 -->
+      <div class="nr-panel" id="nrDetailPanel"></div>
+    </div>
+
+    <!-- 5 種總經風險傳導情境模擬器 -->
+    <div class="nr-scenarios">
+      <h3 style="margin: 0 0 6px 0; font-size: 16px; color: var(--text);">⚡ 風險傳導情境模擬（點擊起火點，預演骨牌順序）</h3>
+      <p style="margin: 0; font-size: 13px; color: var(--muted);">點擊下方任一風險情境，上方九環圖將依序高亮受衝擊環節，協助判讀市場轉折的關鍵檢核點：</p>
+      <div class="nr-scen-btns" id="nrScenBtns"></div>
+      <div class="nr-scen-result" id="nrScenResult">
+        請點擊上方任一情境按鈕，模擬總經風險如何沿著九環傳導；或點擊「重設畫面」回到正常檢視。
+      </div>
+    </div>
+
+    <!-- 折疊明細：近 4 期變化與防呆 -->
+    <details class="guide-fold">
+      <summary>📊 看細節：2026 Q4 九環演變觀察與三大判讀要點（點擊展開）</summary>
+      <div class="guide-fold-body">
+        <ul>
+          <li><b>引擎半圈 ①–③ 尚未失速：</b>① 就業（初領失業金 4 週均 19.4 萬，熱度 4）、② 消費（實質 PCE 年增 2.50%，熱度 0）、③ 訂單（ISM 製造業新訂單 56.9，熱度 19）皆處於均衡區，代表實體需求還沒斷裂。</li>
+          <li><b>真正壓力集中在煞車半圈 ⑥–⑨：</b>⑥ 核心 PCE（3.26%，3 個月年化 3.63%）是唯一連續 4 期升溫的環；⑦ 2Y−Fed 利率差達 +98.5 bp（熱度 99）；⑧ HY OAS 一度觸及 3.77%（現 3.48%）；⑨ ERP 壓縮至 +0.59 pp（熱度 80）。</li>
+          <li><b>下一步觀察重點：</b>只要「煞車半圈」的高資金成本尚未把 <b>② 家庭消費</b> 與 <b>① 裁員（ICSA 突破 23 萬）</b> 拖下水，景氣就屬於高檔「打滑」而非立即衰退；但資產配置上應透過第 4 頁籤的「槓鈴策略」保留強韌防禦部位。</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
 </div>
 
 <!-- 懸浮回到頂部按鈕 -->
@@ -2379,6 +2999,15 @@
     ],
     'earnings-tech': [
       { iso: '2027-01-27T16:00:00-05:00', text: '2027/01/27 盤後 (MSFT/META)' }
+    ],
+    'spread-2y': [
+      { iso: '2099-12-31T00:00:00Z', text: '每日交易日即時更新' }
+    ],
+    'hy-oas': [
+      { iso: '2099-12-31T00:00:00Z', text: '每日收盤更新 (FRED)' }
+    ],
+    'erp': [
+      { iso: '2099-12-31T00:00:00Z', text: '每日隨股債變動' }
     ]
   };
 
@@ -2437,7 +3066,434 @@
   window.addEventListener('DOMContentLoaded', () => {
     queryLatestSchedule();
     updateRoadmapPhases();
+    initNineRingsDashboard();
   });
+
+  // === 模組 C: 字體大小與深淺主題切換 (localStorage 記憶) ===
+  function setFontSize(size) {
+    document.documentElement.setAttribute('data-size', size);
+    try { localStorage.setItem('macro_size', size); } catch (e) {}
+    document.querySelectorAll('.ux-size-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-val') === size);
+    });
+  }
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('macro_theme', theme); } catch (e) {}
+    const tBtn = document.getElementById('themeToggleBtn');
+    if (tBtn) {
+      tBtn.innerHTML = theme === 'light' ? '🌙 深色' : '☀️ 淺色';
+    }
+    if (typeof renderNineRingsSvg === 'function') {
+      renderNineRingsSvg();
+    }
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    setTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  (function initUxPrefs() {
+    let savedSize = 'md', savedTheme = 'dark';
+    try {
+      savedSize = localStorage.getItem('macro_size') || 'md';
+      savedTheme = localStorage.getItem('macro_theme') || 'dark';
+    } catch (e) {}
+    setFontSize(savedSize);
+    setTheme(savedTheme);
+  })();
+
+  // === 模組 A: 總經九環互動儀表板引擎 ===
+  const nineRingsData = [
+    {
+      id: 'employment', num: '①', name: '就業與薪資', half: 'engine', halfName: '引擎半圈',
+      type: '領先', typeClass: 'lead', transmit: '減速', heat: 4, dir: '↓', side: '均衡',
+      posPct: 48, reversed: true,
+      metric: '初領失業救濟金 4 週均 (ICSA)', value: '19.4 萬 (11/28 當週)',
+      scaleLeft: '失速端 22 萬↑', scaleRight: '過熱端 17 萬↓',
+      why: '尚未出現大規模裁員，但非農新增與續領失業金顯示企業招聘轉趨保守，處於均衡區。',
+      tighten: '若 ICSA 4 週均升破 23 萬或失業率連升，將從「均衡」滑向「失速端」。',
+      loosen: '維持在 19–21 萬區間即代表勞動市場溫和降溫、不致引發薪資通膨。',
+      feeds: ['consumption'], url: 'https://fred.stlouisfed.org/series/IC4WSA', urlLabel: 'FRED ICSA 4W ↗'
+    },
+    {
+      id: 'consumption', num: '②', name: '家庭所得與消費', half: 'engine', halfName: '引擎半圈',
+      type: '同步', typeClass: 'coinc', transmit: '減速', heat: 0, dir: '↓', side: '均衡',
+      posPct: 50, reversed: false,
+      metric: '實質個人消費支出年增率 (PCEC96)', value: '2.50% (10 月)',
+      scaleLeft: '失速端 1%↓', scaleRight: '過熱端 4%↑',
+      why: '實質消費年增 2.5% 正好落在歷史最健康的中軸，儲蓄率回升至 4.1%，軟硬數據暫穩。',
+      tighten: '若信用卡違約率續升且實質零售/消費年增跌破 1.5%，將成為衰退確認訊號。',
+      loosen: '實質薪資維持正成長即可支撐內需緩步擴張。',
+      feeds: ['orders'], url: 'https://fred.stlouisfed.org/series/PCEC96', urlLabel: 'FRED 實質消費 ↗'
+    },
+    {
+      id: 'orders', num: '③', name: '企業營收與訂單', half: 'engine', halfName: '引擎半圈',
+      type: '領先', typeClass: 'lead', transmit: '順轉', heat: 19, dir: '↑', side: '均衡',
+      posPct: 58, reversed: false,
+      metric: 'ISM 製造業新訂單指數', value: '56.9 (11 月 · 前值 55.5)',
+      scaleLeft: '失速端 45↓', scaleRight: '過熱端 65↑',
+      why: '製造業新訂單 56.9 與服務業新訂單 61.9 雙雙擴張，距離失速與過熱兩端都還很遠。',
+      tighten: '若新訂單連續跌破 50 榮枯線且庫存堆積，將向下傳導至企業獲利。',
+      loosen: '維持 52–58 區間屬於最舒適的溫和擴張節奏。',
+      feeds: ['earnings'], url: 'https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/manufacturing/', urlLabel: 'ISM 新訂單 ↗'
+    },
+    {
+      id: 'earnings', num: '④', name: '企業獲利與利潤率', half: 'engine', halfName: '引擎半圈',
+      type: '落後', typeClass: 'lag', transmit: '順轉', heat: 82, dir: '↓', side: '過熱端',
+      posPct: 86, reversed: false,
+      metric: 'S&P 500 淨利潤率 (季 · FactSet)', value: '15.0% (Q3 · Q2 為 17.0%)',
+      scaleLeft: '失速端 10%↓', scaleRight: '過熱端 15.5%↑',
+      why: '淨利潤率雖從 Q2 歷史高檔 17.0% 回落至 15.0%，仍處歷史高位；高基期下對營收轉弱極為敏感。',
+      tighten: '若毛利受利率與成本侵蝕、財報季下修 2027 EPS 預估，高估值將面臨雙殺。',
+      loosen: '若營收與生產力（AI 效率）持續支撐利潤率守穩 13–14%，可平滑著陸。',
+      feeds: ['capex'], url: 'https://insight.factset.com/topic/earnings', urlLabel: 'FactSet 財報 ↗'
+    },
+    {
+      id: 'capex', num: '⑤', name: '資本支出與招聘', half: 'engine', halfName: '引擎半圈',
+      type: '領先', typeClass: 'lead', transmit: '順轉', heat: 100, dir: '↑', side: '過熱端',
+      posPct: 95, reversed: false,
+      metric: '核心資本財新訂單月增率 (NEWORDER)', value: '+1.2% MoM (10 月)',
+      scaleLeft: '失速端 0%↓', scaleRight: '過熱端 +1%↑',
+      why: '受雲端 AI 資本支出帶動，單月衝破 +1%；但此指標尺規較窄（0–1%），單月易劇烈擺盪，須看 3 個月均值。',
+      tighten: '若產能利用率突破 80% 形成瓶頸，將直接點燃通膨壓力（傳導至 ⑥）。',
+      loosen: '若雲端大廠維持紀律且月增回落至 +0.3%~+0.6%，過熱訊號會快速降溫。',
+      feeds: ['inflation', 'employment'], url: 'https://fred.stlouisfed.org/series/NEWORDER', urlLabel: 'FRED 資本財 ↗'
+    },
+    {
+      id: 'inflation', num: '⑥', name: '通膨', half: 'brake', halfName: '煞車半圈',
+      type: '落後', typeClass: 'lag', transmit: '逆轉', heat: 51, dir: '↑', side: '過熱端',
+      posPct: 74, reversed: false,
+      metric: '核心 PCE 物價年增率', value: '3.26% (3M 年化 3.63%)',
+      scaleLeft: '通縮端 1%↓', scaleRight: '過熱端 4%↑',
+      why: '九環中唯一連續 4 期升溫的環節！3 個月年化達 3.63% 已高於加速門檻，房租與能源形成黏著壓力。',
+      tighten: '若核心 PCE 月增連續 ≥0.3% 且通膨預期抬頭，將迫使 Fed 維持高利率甚至轉鷹。',
+      loosen: '核心 PCE 月增回落至 0.2% 以下、年增重回 2.5% 內，才能解除煞車壓力。',
+      feeds: ['fed'], url: 'https://fred.stlouisfed.org/series/PCEPILFE', urlLabel: 'FRED 核心 PCE ↗'
+    },
+    {
+      id: 'fed', num: '⑦', name: 'Fed 政策與利率', half: 'brake', halfName: '煞車半圈',
+      type: '領先', typeClass: 'lead', transmit: '逆轉', heat: 99, dir: '↑', side: '過熱端',
+      posPct: 96, reversed: false,
+      metric: '2Y 美債殖利率 − 聯邦基金利率', value: '+98.5 bp (2Y 4.86%)',
+      scaleLeft: '寬鬆端 -100bp', scaleRight: '緊縮端 +100bp',
+      why: '利差逼近 +100 bp 上緣，債市高度反映政策緊縮與鷹派定價，是當前煞車半圈最緊的一環。',
+      tighten: '若 FOMC 釋放更強硬立場或 10Y 實質利率續創高，將同時壓迫 ⑧ 信用與 ⑨ 估值。',
+      loosen: '通膨回落使 2Y 殖利率向基準利率靠攏（利差收斂至 ±40 bp 內）。',
+      feeds: ['credit', 'assets'], url: 'https://fred.stlouisfed.org/series/DGS2', urlLabel: 'FRED 2Y 殖利率 ↗'
+    },
+    {
+      id: 'credit', num: '⑧', name: '信用與流動性', half: 'brake', halfName: '煞車半圈',
+      type: '領先', typeClass: 'lead', transmit: '減速', heat: 62, dir: '↓', side: '過熱端',
+      posPct: 78, reversed: true,
+      metric: '高收益債利差 (HY OAS)', value: '3.48% (曾短觸 3.77%)',
+      scaleLeft: '崩盤端 8%↑', scaleRight: '自滿端 2.4%↓',
+      why: '熱度由高點回落代表利差「擴大」（11 月底一度破 3.5%），企業再融資變貴，但尚未達危機水準（>5%）。',
+      tighten: '若 HY OAS 站穩 4.0% 以上且銀行放貸標準 (SLOOS) 急縮，代表信用關門。',
+      loosen: '利差穩定在 3.0%–3.5% 且無違約潮爆發，信用市場可維持有序運作。',
+      feeds: ['assets'], url: 'https://fred.stlouisfed.org/series/BAMLH0A0HYM2', urlLabel: 'FRED HY OAS ↗'
+    },
+    {
+      id: 'assets', num: '⑨', name: '資產價格與財富效應', half: 'brake', halfName: '煞車半圈',
+      type: '領先', typeClass: 'lead', transmit: '順轉', heat: 80, dir: '↑', side: '過熱端',
+      posPct: 87, reversed: true,
+      metric: 'S&P 500 股票風險溢價 (ERP)', value: '+0.59 pp (10Y 5.08%)',
+      scaleLeft: '便宜端 6%↑', scaleRight: '緊繃端 0%↓',
+      why: '10Y 美債重回 5% 以上，使股債溢價壓縮至 +0.59 pp、CAPE 處歷史高分位，股市容錯率極低。',
+      tighten: '若 10Y 美債續衝或 ERP 轉負，高估值回撤將透過財富效應回頭衝擊 ① 就業與 ② 消費。',
+      loosen: '長債殖利率回落至 4.5% 以下或企業盈餘大幅上修，ERP 重返 +1.5 pp 以上。',
+      feeds: ['employment'], url: 'https://fred.stlouisfed.org/series/DGS10', urlLabel: 'FRED 10Y 美債 ↗'
+    }
+  ];
+
+  const nineRingsScenarios = [
+    {
+      id: 'inflation-hike',
+      label: '🔥 通膨飆升 → 升息預期上升',
+      chain: ['inflation', 'fed', 'credit', 'assets', 'employment', 'consumption'],
+      desc: '最貼近當下煞車壓力的路徑：核心通膨居高不下 → Fed 轉鷹推升 2Y/10Y 殖利率 → 高收益債利差走闊、ERP 壓縮引發股市估值修正 → 企業縮減招聘、消費降溫。',
+      checkpoints: '檢核點：核心 PCE 月增 ≥0.3% ｜ FOMC 鷹派聲明 ｜ 10Y 美債 >5.0% ｜ 初領失業金破 23 萬。'
+    },
+    {
+      id: 'wealth-drop',
+      label: '📉 股價先回落 → 財富效應反轉',
+      chain: ['assets', 'employment', 'consumption', 'orders', 'earnings'],
+      desc: '高估值遇利空先修正：ERP 過薄導致美股大跌 → 高資產家庭收縮支出、企業凍結招聘 → 內需與新訂單下滑 → 企業高利潤率反轉。',
+      checkpoints: '檢核點：S&P 500 回撤 >15% ｜ 融資餘額急降 ｜ 密大消費者信心轉弱。'
+    },
+    {
+      id: 'credit-crunch',
+      label: '🔒 信用先關門 → 再融資變難',
+      chain: ['credit', 'assets', 'capex', 'employment', 'consumption'],
+      desc: '高利率滯後效應爆發：HY OAS 突破 4%–5% 且銀行收緊放貸 → 弱體質企業再融資困難、大砍資本支出與人力 → 擴散至實體消費。',
+      checkpoints: '檢核點：HY OAS >4.0% ｜ CCC 利差急飆 ｜ Fed SLOOS 放貸標準轉緊。'
+    },
+    {
+      id: 'orders-stall',
+      label: '📦 訂單先斷 → 需求傳不進工廠',
+      chain: ['orders', 'earnings', 'capex', 'employment', 'consumption'],
+      desc: '製造業與 AI 資本支出需求急凍：ISM 新訂單跌破 50 → 企業營收與 EPS 下修 → 資本支出停擺並轉為裁員。',
+      checkpoints: '檢核點：ISM 製造業新訂單 <48 ｜ 雲端四大 CSP 下修 Capex 指引。'
+    },
+    {
+      id: 'layoff-textbook',
+      label: '👔 裁員先啟動（教科書衰退版）',
+      chain: ['employment', 'consumption', 'orders', 'earnings', 'credit'],
+      desc: '傳統衰退路徑：初領失業金急升、失業率觸發薩姆規則 → 家庭所得縮水砍消費 → 企業訂單獲利連環下滑 → 違約率上升。',
+      checkpoints: '檢核點：ICSA 4 週均 >23.5 萬 ｜ 非農連月轉負 ｜ 實質消費年增 <1.5%。'
+    }
+  ];
+
+  let nrSelectedId = null;
+  let nrActiveScenarioId = null;
+
+  function nrHeatColor(heat) {
+    if (heat >= 75) return '#ef4444';
+    if (heat >= 40) return '#f59e0b';
+    return '#10b981';
+  }
+  function nrHeatClass(heat) {
+    if (heat >= 75) return 'nr-heat-hot';
+    if (heat >= 40) return 'nr-heat-warm';
+    return 'nr-heat-cool';
+  }
+
+  function renderNineRingsSvg() {
+    const svg = document.getElementById('nrSvg');
+    if (!svg) return;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const cx = 280, cy = 280, R = 198;
+    const n = nineRingsData.length;
+
+    // 計算 9 個節點座標（從正上方 -90° 順時針排列）
+    const pts = nineRingsData.map((r, i) => {
+      const ang = (-90 + i * (360 / n)) * Math.PI / 180;
+      return { ...r, x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang), ang };
+    });
+
+    // 判斷哪些節點要高亮
+    let litSet = null;
+    let scenOrder = {};
+    if (nrActiveScenarioId) {
+      const sc = nineRingsScenarios.find(s => s.id === nrActiveScenarioId);
+      if (sc) {
+        litSet = new Set(sc.chain);
+        sc.chain.forEach((id, idx) => { scenOrder[id] = idx + 1; });
+      }
+    } else if (nrSelectedId) {
+      const sel = nineRingsData.find(r => r.id === nrSelectedId);
+      if (sel) litSet = new Set([sel.id, ...sel.feeds]);
+    }
+
+    const bgCircleStroke = isLight ? '#cbd5e1' : '#334155';
+    const textMain = isLight ? '#0f172a' : '#f8fafc';
+    const textMuted = isLight ? '#475569' : '#94a3b8';
+    const nodeFill = isLight ? '#ffffff' : '#0f172a';
+
+    let html = `
+      <defs>
+        <marker id="nrArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"></path>
+        </marker>
+        <marker id="nrArrowHot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"></path>
+        </marker>
+      </defs>
+      <!-- 半圈分區底弧 -->
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${bgCircleStroke}" stroke-width="2" stroke-dasharray="5 5"></circle>
+      <text x="${cx + 108}" y="${cy - 110}" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle" opacity="0.85">引擎半圈 ①–⑤</text>
+      <text x="${cx - 105}" y="${cy + 115}" fill="#f87171" font-size="11.5" font-weight="700" text-anchor="middle" opacity="0.85">煞車半圈 ⑥–⑨</text>
+    `;
+
+    // 繪製順時針連接箭頭
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy);
+      const pad = 42;
+      const x1 = a.x + (dx / dist) * pad, y1 = a.y + (dy / dist) * pad;
+      const x2 = b.x - (dx / dist) * pad, y2 = b.y - (dy / dist) * pad;
+      const isHotEdge = (nrSelectedId === a.id && a.feeds.includes(b.id)) ||
+                        (nrActiveScenarioId && scenOrder[a.id] && scenOrder[b.id] === scenOrder[a.id] + 1);
+      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
+        stroke="${isHotEdge ? '#ef4444' : '#38bdf8'}" stroke-width="${isHotEdge ? 3 : 1.6}"
+        opacity="${litSet && !isHotEdge ? 0.2 : 0.85}"
+        marker-end="url(#${isHotEdge ? 'nrArrowHot' : 'nrArrow'})"></line>`;
+    }
+
+    // 繪製跨環捷徑：⑦ 利率 -> ⑨ 資產價格
+    const pFed = pts[6], pAssets = pts[8];
+    const isCrossHot = nrSelectedId === 'fed' || (nrActiveScenarioId === 'inflation-hike');
+    html += `<path d="M ${(pFed.x + 22).toFixed(1)} ${(pFed.y - 26).toFixed(1)} Q ${cx - 45} ${cy + 10} ${(pAssets.x + 14).toFixed(1)} ${(pAssets.y + 34).toFixed(1)}"
+      fill="none" stroke="${isCrossHot ? '#ef4444' : '#38bdf8'}" stroke-width="${isCrossHot ? 2.4 : 1.4}"
+      stroke-dasharray="4 4" opacity="${litSet && !isCrossHot ? 0.2 : 0.75}"
+      marker-end="url(#${isCrossHot ? 'nrArrowHot' : 'nrArrow'})"></path>`;
+
+    // 中心儀表摘要圓
+    const activeScen = nrActiveScenarioId ? nineRingsScenarios.find(s => s.id === nrActiveScenarioId) : null;
+    const centerTitle = activeScen ? '情境模擬中' : '打滑 · 中速';
+    const centerSub = activeScen ? activeScen.label.replace(/^[^\s]+\s/, '').slice(0, 10) : '3/6 領先環順轉';
+    const centerSub2 = activeScen ? '依序點擊各環檢視' : '煞車均熱 73 · 引擎穩';
+    html += `
+      <circle cx="${cx}" cy="${cy}" r="64" fill="${nodeFill}" stroke="${activeScen ? '#ef4444' : '#f59e0b'}" stroke-width="2.5"></circle>
+      <text x="${cx}" y="${cy - 10}" fill="${activeScen ? '#f87171' : '#fbbf24'}" font-size="14" font-weight="800" text-anchor="middle">${centerTitle}</text>
+      <text x="${cx}" y="${cy + 11}" fill="${textMain}" font-size="11.5" font-weight="700" text-anchor="middle">${centerSub}</text>
+      <text x="${cx}" y="${cy + 29}" fill="${textMuted}" font-size="10" text-anchor="middle">${centerSub2}</text>
+    `;
+
+    // 繪製 9 個環節點
+    pts.forEach(p => {
+      const col = nrHeatColor(p.heat);
+      const dimmed = litSet && !litSet.has(p.id);
+      const isSelected = nrSelectedId === p.id;
+      const stepNum = scenOrder[p.id];
+      html += `
+        <g class="nr-node ${dimmed ? 'dimmed' : ''}" onclick="selectNineRing('${p.id}')">
+          <circle class="nr-node-ring" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSelected ? 39 : 35}"
+            fill="${nodeFill}" stroke="${col}" stroke-width="${isSelected ? 4.5 : 3.2}"></circle>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" fill="${textMain}" font-size="11" font-weight="800" text-anchor="middle">${p.num} ${p.name.slice(0, 4)}</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y + 8).toFixed(1)}" fill="${col}" font-size="13" font-weight="900" text-anchor="middle">${p.heat} ${p.dir}</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y + 22).toFixed(1)}" fill="${textMuted}" font-size="9.5" text-anchor="middle">${p.type}·${p.transmit}</text>
+          ${stepNum ? `<circle cx="${(p.x + 26).toFixed(1)}" cy="${(p.y - 26).toFixed(1)}" r="11" fill="#ef4444"></circle>
+          <text x="${(p.x + 26).toFixed(1)}" y="${(p.y - 22).toFixed(1)}" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">${stepNum}</text>` : ''}
+        </g>
+      `;
+    });
+
+    svg.innerHTML = html;
+  }
+
+  function renderNineRingsPanel() {
+    const panel = document.getElementById('nrDetailPanel');
+    if (!panel) return;
+
+    if (!nrSelectedId) {
+      let listHtml = nineRingsData.map(r => `
+        <div class="nr-mini-item" onclick="selectNineRing('${r.id}')">
+          <div class="nr-mini-left">
+            <span>${r.num} ${r.name}</span>
+            <span class="lead-tag ${r.typeClass}">${r.type}</span>
+          </div>
+          <div class="nr-mini-right">
+            <span>${r.transmit}</span>
+            <span class="nr-heat-chip ${nrHeatClass(r.heat)}">${r.heat} ${r.dir}</span>
+          </div>
+        </div>
+      `).join('');
+      panel.innerHTML = `
+        <div class="nr-panel-head">
+          <h3 class="nr-panel-title">📋 九環即時熱度總覽</h3>
+          <span style="font-size:12px; color:var(--muted);">點擊任一環看診斷</span>
+        </div>
+        <div class="nr-mini-list">${listHtml}</div>
+      `;
+      return;
+    }
+
+    const r = nineRingsData.find(x => x.id === nrSelectedId);
+    if (!r) return;
+    const feedBtns = r.feeds.map(fid => {
+      const target = nineRingsData.find(x => x.id === fid);
+      return target ? `<button class="nr-back-btn" style="margin-right:6px;" onclick="selectNineRing('${target.id}')">➔ 跳至 ${target.num} ${target.name}</button>` : '';
+    }).join('');
+
+    panel.innerHTML = `
+      <div class="nr-panel-head">
+        <h3 class="nr-panel-title">${r.num} ${r.name} <span class="lead-tag ${r.typeClass}">${r.type}</span></h3>
+        <button class="nr-back-btn" onclick="resetNineRingSelection()">← 回總覽</button>
+      </div>
+      <div class="nr-detail-kv">
+        <strong>所屬半圈：</strong>${r.halfName} ｜ <strong>傳導狀態：</strong>${r.transmit}（${r.side}）<br>
+        <strong>核心指標：</strong>${r.metric}<br>
+        <strong>最新讀數：</strong><span style="color:var(--accent); font-weight:700;">${r.value}</span>
+      </div>
+      <div class="nr-bibar-box">
+        <div class="nr-bibar-labels">
+          <span>${r.scaleLeft}</span>
+          <span>均衡 (0)</span>
+          <span>${r.scaleRight} ${r.reversed ? '↔' : ''}</span>
+        </div>
+        <div class="nr-bibar-track">
+          <div class="nr-bibar-marker" style="left: ${r.posPct}%;"></div>
+        </div>
+        <div style="text-align:center; font-size:11.5px; color:var(--muted); margin-top:6px;">
+          當前熱度：<strong style="color:${nrHeatColor(r.heat)};">${r.heat} / 100 (${r.dir})</strong>${r.reversed ? ' · 反向尺規（數值愈低愈緊）' : ''}
+        </div>
+      </div>
+      <div class="nr-detail-box"><b>🔍 為什麼目前是這個狀態：</b>${r.why}</div>
+      <div class="nr-detail-box"><b>🔺 再緊警戒門檻：</b>${r.tighten}</div>
+      <div class="nr-detail-box"><b>🟢 會鬆緩解條件：</b>${r.loosen}</div>
+      <div style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between;">
+        <div>${feedBtns}</div>
+        <a href="${r.url}" target="_blank" class="org-link" style="font-size:12px;">${r.urlLabel}</a>
+      </div>
+    `;
+  }
+
+  function selectNineRing(id) {
+    nrSelectedId = id;
+    renderNineRingsSvg();
+    renderNineRingsPanel();
+  }
+
+  function resetNineRingSelection() {
+    nrSelectedId = null;
+    renderNineRingsSvg();
+    renderNineRingsPanel();
+  }
+
+  function selectNineRingScenario(scenId) {
+    nrActiveScenarioId = (nrActiveScenarioId === scenId) ? null : scenId;
+    nrSelectedId = null;
+    renderNineRingsScenarios();
+    renderNineRingsSvg();
+    renderNineRingsPanel();
+  }
+
+  function renderNineRingsScenarios() {
+    const btnWrap = document.getElementById('nrScenBtns');
+    const resWrap = document.getElementById('nrScenResult');
+    if (!btnWrap || !resWrap) return;
+
+    btnWrap.innerHTML = nineRingsScenarios.map(s => `
+      <button class="nr-scen-btn ${nrActiveScenarioId === s.id ? 'active' : ''}" onclick="selectNineRingScenario('${s.id}')">${s.label}</button>
+    `).join('') + (nrActiveScenarioId ? `<button class="nr-back-btn" onclick="selectNineRingScenario('${nrActiveScenarioId}')">↺ 重設模擬</button>` : '');
+
+    if (!nrActiveScenarioId) {
+      resWrap.innerHTML = '請點擊上方任一風險情境，於九環圖上高亮骨牌傳導順序與關鍵檢核點。';
+      return;
+    }
+    const sc = nineRingsScenarios.find(s => s.id === nrActiveScenarioId);
+    const chainBadges = sc.chain.map((id, idx) => {
+      const r = nineRingsData.find(x => x.id === id);
+      return `<span class="nr-scen-step" style="cursor:pointer;" onclick="selectNineRing('${r.id}')">${idx + 1}. ${r.num}${r.name}</span>`;
+    }).join('<span>➔</span>');
+
+    resWrap.innerHTML = `
+      <div class="nr-scen-chain">${chainBadges}</div>
+      <div><strong>傳導機制：</strong>${sc.desc}</div>
+      <div style="margin-top:4px;"><strong>關鍵檢核點：</strong>${sc.checkpoints}</div>
+      <button class="nr-af-cta" onclick="jumpToAntifragileTab()">🛡️ 面對此風險：前往「反脆弱槓鈴策略對照」檢視避險配置 ↗</button>
+    `;
+  }
+
+  function jumpToAntifragileTab() {
+    const afBtn = document.querySelector('button[onclick*="antifragile"]');
+    if (afBtn) {
+      switchTab('antifragile', afBtn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function initNineRingsDashboard() {
+    if (!document.getElementById('nrSvg')) return;
+    renderNineRingsSvg();
+    renderNineRingsPanel();
+    renderNineRingsScenarios();
+  }
+
 </script>
 </body>
 </html>

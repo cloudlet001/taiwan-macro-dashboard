@@ -1004,6 +1004,194 @@
       border-radius: 4px;
     }
 
+  
+    /* === 模組 B: 領先/同步/落後屬性標籤 & 導讀折疊 === */
+    .lead-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 5px;
+      vertical-align: middle;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .lead-tag.lead {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .lead-tag.coinc {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .lead-tag.lag {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .how-to-read {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .how-to-read strong { color: var(--accent); white-space: nowrap; }
+    .guide-fold {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 14px;
+    }
+    .guide-fold summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fbbf24;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .guide-fold summary::-webkit-details-marker { display: none; }
+    .guide-fold summary::after {
+      content: "展開 ▾";
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .guide-fold[open] summary::after { content: "收合 ▴"; }
+    .guide-fold-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .guide-fold-body ul { margin: 0; padding-left: 18px; }
+    .guide-fold-body li { margin-bottom: 6px; }
+    .guide-fold-body li:last-child { margin-bottom: 0; }
+    .guide-fold-body b { color: var(--text); }
+
+    /* === 模組 C: 閱讀輔助工具列 (字體大小 + 深淺主題) === */
+    .ux-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+    }
+    .ux-btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .ux-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .ux-btn:hover { color: var(--text); background: rgba(56, 189, 248, 0.12); }
+    .ux-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .ux-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    /* 字體縮放等級 */
+    html[data-size="sm"] { font-size: 14px; }
+    html[data-size="md"] { font-size: 16px; }
+    html[data-size="lg"] { font-size: 18px; }
+    html[data-size="lg"] th, html[data-size="lg"] td { font-size: 15px; }
+    html[data-size="lg"] .card-desc, html[data-size="lg"] .data-analysis { font-size: 14px; }
+    html[data-size="sm"] th, html[data-size="sm"] td { font-size: 12.5px; }
+
+    /* 淺色主題 (Light Mode) */
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --code-bg: #f8fafc;
+      --tag-bg: #e0f2fe;
+    }
+    html[data-theme="light"] header {
+      background: linear-gradient(135deg, #ffffff, #e2e8f0);
+    }
+    html[data-theme="light"] .tabs-wrapper {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .tab-btn:hover { color: #0f172a; }
+    html[data-theme="light"] .tab-btn.active { background: rgba(2, 132, 199, 0.08); }
+    html[data-theme="light"] th { background: #e2e8f0; color: #0369a1; }
+    html[data-theme="light"] .card-title,
+    html[data-theme="light"] .data-val,
+    html[data-theme="light"] .antifragile-title { color: #0f172a; }
+    html[data-theme="light"] .tw-roadmap-box,
+    html[data-theme="light"] .us-roadmap-box,
+    html[data-theme="light"] .tactical-box,
+    html[data-theme="light"] .m1m2-highlight {
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+    }
+    html[data-theme="light"] .phase-col,
+    html[data-theme="light"] .step-badge-card,
+    html[data-theme="light"] .m1m2-card,
+    html[data-theme="light"] .antifragile-chart-box {
+      background: #f8fafc;
+    }
+    html[data-theme="light"] .step-label,
+    html[data-theme="light"] .roadmap-heading { color: #0f172a; }
+    html[data-theme="light"] .ux-controls { background: #f8fafc; }
+    html[data-theme="light"] .ux-btn.active { color: #ffffff; }
+    html[data-theme="light"] .lead-tag.lead { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    html[data-theme="light"] .lead-tag.coinc { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+    html[data-theme="light"] .lead-tag.lag { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    html[data-theme="light"] .guide-fold summary { color: #b45309; }
+    html[data-theme="light"] td.af-lab { background: #e2e8f0; color: #1e293b; }
+    html[data-theme="light"] td.af-a { background: #fef2f2; color: #7f1d1d; }
+    html[data-theme="light"] td.af-b { background: #eff6ff; color: #1e3a8a; }
+    html[data-theme="light"] td.af-c { background: #ecfdf5; color: #064e3b; }
+    html[data-theme="light"] td.af-a b { color: #b91c1c; }
+    html[data-theme="light"] td.af-b b { color: #1d4ed8; }
+    html[data-theme="light"] td.af-c b { color: #047857; }
+    html[data-theme="light"] .sum-card.red-card { background: #fef2f2; color: #7f1d1d; }
+    html[data-theme="light"] .sum-card.blue-card { background: #eff6ff; color: #1e3a8a; }
+    html[data-theme="light"] .sum-card.green-card { background: #ecfdf5; color: #064e3b; }
+    html[data-theme="light"] .sum-card.green-card strong { color: #047857; }
+    html[data-theme="light"] .chapter-top-link { background: #f1f5f9; }
+    html[data-theme="light"] pre { background: #f1f5f9; color: #0f172a; }
+
   </style>
 </head>
 <body>
@@ -1012,6 +1200,15 @@
   <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
     <div class="header-badge" style="background:#047857; border-color:#10b981;">⚡ 全球總體經濟指標觀測站 · 精簡版</div>
     <a href="index.html" class="header-lite-btn" style="border-color:#38bdf8; color:#38bdf8;" title="切換至最新完整版 (含美股圖式時程導航)">🌐 完整版 ↗</a>
+    <div class="ux-controls" title="字體大小與深淺主題切換">
+      <div class="ux-btn-group">
+        <button type="button" class="ux-btn ux-size-btn" data-val="sm" onclick="setFontSize('sm')">小</button>
+        <button type="button" class="ux-btn ux-size-btn active" data-val="md" onclick="setFontSize('md')">中</button>
+        <button type="button" class="ux-btn ux-size-btn" data-val="lg" onclick="setFontSize('lg')">大</button>
+      </div>
+      <span class="ux-divider"></span>
+      <button type="button" id="themeToggleBtn" class="ux-btn" onclick="toggleTheme()">☀️ 淺色</button>
+    </div>
   </div>
   <h1>⚡ 全球總體經濟指標觀測站 (精簡版)</h1>
   <p class="sub">整合美國核心總經、FOMC、美股財報週、三大市場情緒指標、台灣總經及旗標 F6194 提示詞庫</p>
@@ -1051,6 +1248,10 @@
         <span>🔄</span> 查詢最新時程
       </button>
     </div>
+    <div class="how-to-read">
+      <strong>💡 怎麼看：</strong>
+      <span>表格已標註各指標的 <b>領先 / 同步 / 落後</b> 屬性——領先指標（ISM、2Y 利差、HY OAS、ERP）提前反映轉折，落後指標（CPI、PCE、GDP）負責事後確認；「最近/下一次時程」會依今日日期自動順延至下一場。</span>
+    </div>
     <table>
       <thead>
         <tr>
@@ -1067,7 +1268,7 @@
       <tbody>
         <tr data-item="fomc" style="background: rgba(239, 68, 68, 0.08); border-left: 3px solid #ef4444;">
           <td><span class="card-badge red">🌐 核心</span></td>
-          <td><strong>聯準會利率會議 (FOMC)</strong></td>
+          <td><strong>聯準會利率會議 (FOMC)</strong> <span class="lead-tag lead">領先</span></td>
           <td>一年 8 次（多於週三 14:00）</td>
           <td><strong>政策終極裁判</strong>。依據前面所有數據（就業、通膨、GDP）決定升降息與縮表。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1081,7 +1282,7 @@
         </tr>
         <tr data-item="cpi">
           <td><strong>1</strong></td>
-          <td><strong>CPI 物價指數</strong></td>
+          <td><strong>CPI 物價指數</strong> <span class="lead-tag lag">落後</span></td>
           <td>每月 10 ~ 14 號之間 08:30 AM</td>
           <td><strong>通膨定價核心</strong>。大眾最感同身受的零售通膨，引發市場巨幅震盪。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1095,7 +1296,7 @@
         </tr>
         <tr data-item="gdp">
           <td><strong>2</strong></td>
-          <td><strong>GDP 國內生產毛額</strong></td>
+          <td><strong>GDP 國內生產毛額</strong> <span class="lead-tag lag">落後</span></td>
           <td>1、4、7、10 月底 08:30 AM</td>
           <td><strong>經濟滯後大盤</strong>。季數據，月底公布初值，用來確認整體經濟擴張步伐。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1109,7 +1310,7 @@
         </tr>
         <tr data-item="adp">
           <td><strong>3</strong></td>
-          <td><strong>ADP 小非農</strong></td>
+          <td><strong>ADP 小非農</strong> <span class="lead-tag lead">領先</span></td>
           <td>非農週的週三 08:30 AM</td>
           <td><strong>就業市場前瞻</strong>。民間機構發布，用來推估官方就業報告的風向。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1123,7 +1324,7 @@
         </tr>
         <tr data-item="nfp">
           <td><strong>4</strong></td>
-          <td><strong>非農就業數據 (NFP)</strong></td>
+          <td><strong>非農就業數據 (NFP)</strong> <span class="lead-tag coinc">同步</span></td>
           <td>每月第一個週五 08:30 AM</td>
           <td><strong>官方就業核心</strong>。含新增就業與失業率，牽動聯準會政策走向。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1137,7 +1338,7 @@
         </tr>
         <tr data-item="ism-mfg">
           <td><strong>5</strong></td>
-          <td><strong>ISM 製造業 PMI</strong></td>
+          <td><strong>ISM 製造業 PMI</strong> <span class="lead-tag lead">領先</span></td>
           <td>每月第一個工作日 10:00 AM</td>
           <td><strong>景氣領先指標</strong>。最早開牌，直接反映企業採購經理人對製造業最新看法。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1151,7 +1352,7 @@
         </tr>
         <tr data-item="ism-services">
           <td><strong>6</strong></td>
-          <td><strong>ISM 非製造業 PMI</strong></td>
+          <td><strong>ISM 非製造業 PMI</strong> <span class="lead-tag lead">領先</span></td>
           <td>每月第三個工作日 10:00 AM</td>
           <td><strong>服務業動能</strong>。美國內需經濟支柱，評估內需強韌度。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1165,7 +1366,7 @@
         </tr>
         <tr data-item="pce">
           <td><strong>7</strong></td>
-          <td><strong>PCE 物價指數</strong></td>
+          <td><strong>PCE 物價指數</strong> <span class="lead-tag lag">落後</span></td>
           <td>每月下旬（通常是最後一週）08:30 AM</td>
           <td><strong>聯準會通膨終極目標</strong>。涵蓋範圍最廣，是 Fed 最重視的實質通膨定價依據。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1179,7 +1380,7 @@
         </tr>
         <tr data-item="earnings-fin">
           <td><span class="card-badge gold">📊</span></td>
-          <td><strong>美股財報週（金融開跑）</strong></td>
+          <td><strong>美股財報週（金融開跑）</strong> <span class="lead-tag coinc">同步</span></td>
           <td>每季結束後次月(1、4、7、10)月中 (約10-15號起)</td>
           <td><strong>企業基本面轉折</strong>。大型金融股（JPM、WFC 等）率先開牌，揭開當季美股 EPS 與展望序幕。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1193,7 +1394,7 @@
         </tr>
         <tr data-item="earnings-tech">
           <td><span class="card-badge gold">📊</span></td>
-          <td><strong>美股財報週（科技巨頭 Mag 7）</strong></td>
+          <td><strong>美股財報週（科技巨頭 Mag 7）</strong> <span class="lead-tag coinc">同步</span></td>
           <td>財報週第三至四週 (通常在月底)</td>
           <td><strong>美股權重定價</strong>。微軟、蘋果、Google 等科技巨頭密集發布財報，主導標普與那指走勢。</td>
           <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
@@ -1205,8 +1406,61 @@
           </td>
           <td>10 月 28 日 (週三) 盤後預計由微軟 ($MSFT) 等科技巨頭壓軸開牌。</td>
         </tr>
+        <tr id="us-row-spread2y" data-item="spread-2y" style="background: rgba(245, 158, 11, 0.06); border-left: 3px solid #f59e0b;">
+          <td><span class="card-badge red">🛑 煞車</span></td>
+          <td><strong>2Y 美債 − Fed 基準利率</strong> <span class="lead-tag lead">領先</span></td>
+          <td>每日即時交易（債市收盤更新）</td>
+          <td><strong>市場升/降息定價溫度計</strong>。衡量債市預期領先聯準會行動的幅距，逼近 ±100 bp 代表政策壓力極高。</td>
+          <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
+          <td><a href="https://fred.stlouisfed.org/series/DGS2" target="_blank" class="org-link">FRED 2Y 殖利率 ↗</a></td>
+          <td class="data-cell">
+            <div class="data-val">+98.5 bp (熱度 99) <span class="data-tag tag-bear">過熱端警戒</span></div>
+            <p class="data-analysis">2Y 美債殖利率 4.86% 高於基準利率近 100 bp，顯示債市高度警戒通膨黏著與政策緊縮壓力。</p>
+            <div class="data-prev">前月：+64 bp (11/06) · 明顯走闊</div>
+          </td>
+          <td>每日可於 FRED 檢視 DGS2 與 FEDFUNDS 差值，提前預判 FOMC 風向。</td>
+        </tr>
+        <tr id="us-row-hyoas" data-item="hy-oas" style="background: rgba(245, 158, 11, 0.06); border-left: 3px solid #f59e0b;">
+          <td><span class="card-badge red">🛑 煞車</span></td>
+          <td><strong>高收益債利差 (HY OAS)</strong> <span class="lead-tag lead">領先</span></td>
+          <td>每日更新（美東收盤後）</td>
+          <td><strong>信用市場金絲雀</strong>。反映企業再融資成本與違約風險，利差急速擴大往往領先股市暴跌。</td>
+          <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
+          <td><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" class="org-link">FRED HY OAS ↗</a></td>
+          <td class="data-cell">
+            <div class="data-val">3.48% (曾觸 3.77%) <span class="data-tag tag-neutral">借貸趨貴</span></div>
+            <p class="data-analysis">11 月底一度突破 3.5% 警戒門檻，雖仍低於長期均值 (~5.1%)，但企業融資邊際成本已開始上升。</p>
+            <div class="data-prev">警戒線：突破 3.5%–4.0% 須嚴防信用緊縮</div>
+          </td>
+          <td>每日追蹤 ICE BofA 高收益債選擇權調整利差，驗證信用門檻是否收緊。</td>
+        </tr>
+        <tr id="us-row-erp" data-item="erp" style="background: rgba(245, 158, 11, 0.06); border-left: 3px solid #f59e0b;">
+          <td><span class="card-badge red">🛑 煞車</span></td>
+          <td><strong>S&amp;P 500 股票風險溢價 (ERP)</strong> <span class="lead-tag lead">領先</span></td>
+          <td>每日隨美股與 10Y 殖利率變動</td>
+          <td><strong>股債性價比與估值緊繃度</strong>。盈餘殖利率 (E/P) 減 10Y 美債殖利率；溢價越薄，股市對利率衝擊越脆弱。</td>
+          <td class="schedule-cell"><span class="schedule-badge">點擊上方按鈕查詢</span></td>
+          <td><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" class="org-link">FRED 10Y 美債 ↗</a></td>
+          <td class="data-cell">
+            <div class="data-val">+0.59 pp (10Y 5.08%) <span class="data-tag tag-bear">安全邊際偏薄</span></div>
+            <p class="data-analysis">S&amp;P 盈餘殖利率 5.67% 減 10Y 美債 5.08%，股債緩衝空間極窄，長債利率再上行將壓抑估值。</p>
+            <div class="data-prev">歷史均值：約 +2.5~3.5 pp · 愈接近 0 愈緊繃</div>
+          </td>
+          <td>當 10Y 美債站上 5% 且 ERP 跌破 1% 時，高估值成長股波動顯著放大。</td>
+        </tr>
       </tbody>
     </table>
+    <details class="guide-fold">
+      <summary>⚠️ 數據判讀防呆：三大常見總經誤判提醒（點擊展開）</summary>
+      <div class="guide-fold-body">
+        <ul>
+          <li><b>誤判 1 — 高收益債利差 (HY OAS)「熱度下降」≠ 風險變低：</b>當利差從極度緊繃的 2.5% 往上走闊到 3.5% 時，雖然遠離「過熱自滿端」，但實質意義是<b>企業借錢變貴、市場開始要求更高風險貼水</b>，需搭配銀行放貸標準 (SLOOS) 一起看。</li>
+          <li><b>誤判 2 — 單月資本財 / 訂單數據劇烈跳動：</b>核心資本財新訂單月增率（MoM）的常態區間僅 0%～+1%，單月大單容易讓指標瞬間衝頂或回落，務必觀察<b>連續 3 個月趨勢</b>而非單月雜訊。</li>
+          <li><b>誤判 3 — 只看單一數據，忽略「領先 vs. 落後」時差：</b>GDP 與核心 PCE 屬於<b>落後指標</b>，當它們轉弱時股市通常早已反應；真正決定轉折的是<b>領先指標</b>（ISM 新訂單、2Y 利率差、HY OAS、ERP）。</li>
+        </ul>
+      </div>
+    </details>
+
 
     <h2 class="section-title">🧮 獨立區塊：市場情緒、風險預測與政策預期指標整合</h2>
     <p class="sub" style="margin-bottom: 15px;">當總經數據開牌引發市場震盪時，華爾街交易員會利用以下三大即時指標評估資金情緒、隱含波動率與升降息機率，作為戰術應變的溫度計：</p>
@@ -1422,6 +1676,10 @@
       </div>
     </div>
 
+    <div class="how-to-read">
+      <strong>💡 怎麼看：</strong>
+      <span>台灣屬出口導向經濟體，建議依「月初 CPI/出口 ➔ 月中 外銷訂單（領先指標）➔ 月底 M1B/M2 與景氣燈號」順序追蹤，快速掌握外需與資金動能。</span>
+    </div>
     <table>
       <thead>
         <tr>
@@ -2162,6 +2420,15 @@
     ],
     'earnings-tech': [
       { iso: '2027-01-27T16:00:00-05:00', text: '2027/01/27 盤後 (MSFT/META)' }
+    ],
+    'spread-2y': [
+      { iso: '2099-12-31T00:00:00Z', text: '每日交易日即時更新' }
+    ],
+    'hy-oas': [
+      { iso: '2099-12-31T00:00:00Z', text: '每日收盤更新 (FRED)' }
+    ],
+    'erp': [
+      { iso: '2099-12-31T00:00:00Z', text: '每日隨股債變動' }
     ]
   };
 
@@ -2221,6 +2488,43 @@
     queryLatestSchedule();
     updateTwRoadmapPhase();
   });
+
+  // === 模組 C: 字體大小與深淺主題切換 (localStorage 記憶) ===
+  function setFontSize(size) {
+    document.documentElement.setAttribute('data-size', size);
+    try { localStorage.setItem('macro_size', size); } catch (e) {}
+    document.querySelectorAll('.ux-size-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-val') === size);
+    });
+  }
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('macro_theme', theme); } catch (e) {}
+    const tBtn = document.getElementById('themeToggleBtn');
+    if (tBtn) {
+      tBtn.innerHTML = theme === 'light' ? '🌙 深色' : '☀️ 淺色';
+    }
+    if (typeof renderNineRingsSvg === 'function') {
+      renderNineRingsSvg();
+    }
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    setTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  (function initUxPrefs() {
+    let savedSize = 'md', savedTheme = 'dark';
+    try {
+      savedSize = localStorage.getItem('macro_size') || 'md';
+      savedTheme = localStorage.getItem('macro_theme') || 'dark';
+    } catch (e) {}
+    setFontSize(savedSize);
+    setTheme(savedTheme);
+  })();
+
 </script>
 </body>
 </html>
