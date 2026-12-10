@@ -1234,17 +1234,52 @@
     }
     .nr-hero-top {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .nr-hero-title-row {
+      display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px 16px;
     }
     .nr-hero-title {
       font-size: 20px;
       font-weight: 800;
       margin: 0;
       color: var(--text);
+    }
+    .nr-source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #38bdf8;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      transition: all 0.2s;
+      word-break: break-all;
+    }
+    .nr-source-link:hover {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    html[data-theme="light"] .nr-source-link {
+      color: #0369a1;
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+    html[data-theme="light"] .nr-source-link:hover {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
     }
     .nr-status-pills {
       display: flex;
@@ -2760,7 +2795,10 @@
   <div id="pane-nine-rings" class="tab-pane">
     <div class="nr-hero">
       <div class="nr-hero-top">
-        <h2 class="nr-hero-title">🔄 總經九環傳導儀表板（引擎半圈 ①–⑤ vs. 煞車半圈 ⑥–⑨）</h2>
+        <div class="nr-hero-title-row">
+          <h2 class="nr-hero-title">🔄 總經九環傳導儀表板（引擎半圈 ①–⑤ vs. 煞車半圈 ⑥–⑨）</h2>
+          <a class="nr-source-link" href="https://yoda-wcyc.github.io/-/%E5%B0%88%E9%A1%8C%E7%A0%94%E7%A9%B6_%E7%B8%BD%E7%B6%93%E4%B9%9D%E7%92%B0_20261205.html" target="_blank" rel="noopener noreferrer" title="開啟總經九環原始專題研究網頁">🔗 原始網址：https://yoda-wcyc.github.io/-/專題研究_總經九環_20261205.html ↗</a>
+        </div>
         <div class="nr-status-pills">
           <span class="nr-pill">景氣定位：榮景期後段</span>
           <span class="nr-pill warn">鍊條狀態：打滑 · 中速 (3/6 領先環順轉)</span>
