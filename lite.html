@@ -1192,6 +1192,258 @@
     html[data-theme="light"] .chapter-top-link { background: #f1f5f9; }
     html[data-theme="light"] pre { background: #f1f5f9; color: #0f172a; }
 
+    /* ================= 美國總經數據查核與更新工具列 / 彈窗 ================= */
+    .us-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-check-macro,
+    .btn-edit-macro {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+    }
+    .btn-check-macro:hover {
+      background: #059669;
+      color: #ffffff;
+      border-color: #10b981;
+      transform: translateY(-1px);
+    }
+    .btn-edit-macro {
+      border-color: rgba(168, 85, 247, 0.45);
+      background: rgba(168, 85, 247, 0.14);
+      color: #c084fc;
+    }
+    .btn-edit-macro:hover {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #a855f7;
+      transform: translateY(-1px);
+    }
+    html[data-theme="light"] .btn-check-macro {
+      background: #d1fae5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
+    html[data-theme="light"] .btn-check-macro:hover {
+      background: #059669;
+      color: #ffffff;
+    }
+    html[data-theme="light"] .btn-edit-macro {
+      background: #f3e8ff;
+      color: #6d28d9;
+      border-color: #d8b4fe;
+    }
+    html[data-theme="light"] .btn-edit-macro:hover {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+    .us-sync-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      margin: 0 0 12px 0;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(15, 23, 42, 0.65);
+      font-size: 13px;
+      color: var(--text);
+    }
+    html[data-theme="light"] .us-sync-bar {
+      background: #f8fafc;
+      border-color: #bae6fd;
+    }
+    .us-sync-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+    }
+    .sync-pill.ok {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+    }
+    .sync-pill.warn {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+    html[data-theme="light"] .sync-pill { color: #0369a1; background: #e0f2fe; }
+    html[data-theme="light"] .sync-pill.ok { color: #047857; background: #d1fae5; }
+    html[data-theme="light"] .sync-pill.warn { color: #b45309; background: #fef3c7; }
+    .stale-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+    }
+    html[data-theme="light"] .stale-badge {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .macro-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .macro-modal-backdrop.open { display: flex; }
+    .macro-modal {
+      width: min(920px, 100%);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .macro-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .macro-modal-header h3 { margin: 0; font-size: 17px; }
+    .macro-modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .macro-modal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .macro-modal-toolbar input[type="date"] {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .macro-mini-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .macro-mini-btn:hover { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .macro-modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 12px;
+    }
+    .macro-edit-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html[data-theme="light"] .macro-edit-card { background: #f8fafc; }
+    .macro-edit-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+    .macro-edit-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .macro-edit-card label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .macro-edit-card input,
+    .macro-edit-card select,
+    .macro-edit-card textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .macro-edit-card textarea { min-height: 48px; resize: vertical; }
+    .macro-modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -1244,9 +1496,25 @@
     
     <div class="table-header-row">
       <h2 class="section-title">🗓️ 美國總經數據、利率會議與美股財報完整發布時程表（無刪減版）</h2>
-      <button class="btn-query-schedule" id="btnQuerySchedule" onclick="queryLatestSchedule()">
-        <span>🔄</span> 查詢最新時程
-      </button>
+      <div class="us-action-btns">
+        <button class="btn-query-schedule" id="btnQuerySchedule" onclick="queryLatestSchedule()">
+          <span>🔄</span> 查詢最新時程
+        </button>
+        <button class="btn-check-macro" id="btnCheckMacroData" onclick="checkAndUpdateUsMacroData(true)">
+          <span>📊</span> 查核並更新最新數據
+        </button>
+        <button class="btn-edit-macro" id="btnOpenMacroEditor" onclick="openMacroEditorModal()" title="手動更新各指標最新數據與資料基準日期，或複製 AI 查核指令">
+          <span>✏️</span> 編輯 / AI 查核
+        </button>
+      </div>
+    </div>
+
+    <div class="us-sync-bar" id="usMacroSyncBar">
+      <div class="us-sync-meta">
+        <span class="sync-pill" id="usMacroAsOfBadge">📅 資料基準日：2026/12/10</span>
+        <span class="sync-pill ok" id="usMacroFreshBadge">✅ 查核中...</span>
+        <span id="usMacroSyncMsg" style="font-size:12px; color:var(--muted);">點擊「查核並更新最新數據」可同步線上最新官方資料檔並檢核公布時程。</span>
+      </div>
     </div>
     <div class="how-to-read">
       <strong>💡 怎麼看：</strong>
@@ -1261,7 +1529,7 @@
           <th>順序邏輯與市場焦點</th>
           <th style="min-width: 140px; color: #38bdf8;">📅 最近/下一次時程</th>
           <th>官方數據連結</th>
-          <th style="min-width: 240px; color: #38bdf8;">📊 最新已公布數據及分析<br><span style="font-size:11px;font-weight:500;color:var(--muted);">（資料基準日：2026/12/10）</span></th>
+          <th style="min-width: 240px; color: #38bdf8;">📊 最新已公布數據及分析<br><span id="usMacroAsOfHeader" style="font-size:11px;font-weight:500;color:var(--muted);">（資料基準日：2026/12/10）</span></th>
           <th>數據發布實例 (以 2026 年 10 月為例)</th>
         </tr>
       </thead>
@@ -2261,6 +2529,34 @@
   <span class="back-to-top-text">TOP</span>
 </button>
 
+<!-- 美國總經最新數據查核／編輯彈窗 -->
+<div class="macro-modal-backdrop" id="macroEditorModal" onclick="if(event.target===this) closeMacroEditorModal()">
+  <div class="macro-modal" role="dialog" aria-modal="true" aria-label="美國總經數據查核與更新">
+    <div class="macro-modal-header">
+      <h3>📊 美國總經最新數據查核與更新（含資料基準日期）</h3>
+      <button class="macro-modal-close" onclick="closeMacroEditorModal()">✕ 關閉</button>
+    </div>
+    <div class="macro-modal-toolbar">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;">
+        📅 整表資料基準日：
+        <input type="date" id="macroGlobalUpdatedAt" value="2026-12-10">
+      </label>
+      <button class="macro-mini-btn" onclick="checkAndUpdateUsMacroData(true, true)">🔄 同步線上最新 JSON</button>
+      <button class="macro-mini-btn" onclick="copyAiMacroPrompt()">📋 複製 AI 查核更新指令</button>
+      <button class="macro-mini-btn" onclick="exportMacroJson()">📥 匯出 JSON</button>
+      <button class="macro-mini-btn" onclick="resetMacroOverrides()" style="color:#f87171;border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.1);">↩️ 還原預設</button>
+    </div>
+    <div class="macro-modal-body" id="macroEditorBody"></div>
+    <div class="macro-modal-footer">
+      <span id="macroEditorHint" style="font-size:12px;color:var(--muted);">儲存後將即時套用至本機瀏覽器；若要同步更新 GitHub Pages 線上版，請匯出 JSON 或點擊「複製 AI 查核更新指令」。</span>
+      <div style="display:flex;gap:8px;">
+        <button class="macro-modal-close" onclick="closeMacroEditorModal()">取消</button>
+        <button class="btn-check-macro" onclick="saveMacroEditorModal()">💾 套用並儲存（含基準日）</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
   <p>全球總體經濟指標觀測站 (美/台) & 旗標圖書 F6194 服務專區鏡像</p>
 </footer>
@@ -2524,6 +2820,320 @@
     setFontSize(savedSize);
     setTheme(savedTheme);
   })();
+
+  // === 美國總經最新數據查核與更新引擎（支援線上 JSON 同步、時程新鮮度檢核、手動編輯與 AI 查核指令） ===
+  const US_MACRO_STORAGE_KEY = 'us_macro_latest_override_v1';
+  const US_MACRO_ITEM_LABELS = {
+    'fomc': '聯準會利率會議 (FOMC)',
+    'cpi': 'CPI 物價指數',
+    'gdp': 'GDP 國內生產毛額',
+    'adp': 'ADP 小非農',
+    'nfp': '非農就業數據 (NFP)',
+    'ism-mfg': 'ISM 製造業 PMI',
+    'ism-services': 'ISM 非製造業 PMI',
+    'pce': 'PCE 物價指數',
+    'earnings-fin': '美股財報週（金融開跑）',
+    'earnings-tech': '美股財報週（科技巨頭 Mag 7）',
+    'spread-2y': '2Y 美債 − Fed 基準利率',
+    'hy-oas': '高收益債利差 (HY OAS)',
+    'erp': 'S&P 500 股票風險溢價 (ERP)'
+  };
+  let usMacroCurrentData = null;
+
+  function escapeMacroHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatSlashDate(iso) {
+    return iso ? String(iso).replace(/-/g, '/') : '未設定';
+  }
+
+  function readUsMacroFromDom() {
+    const items = {};
+    Object.keys(US_MACRO_ITEM_LABELS).forEach(key => {
+      const tr = document.querySelector(`#pane-us-macro tr[data-item="${key}"]`);
+      if (!tr) return;
+      const valEl = tr.querySelector('.data-val');
+      const tagEl = tr.querySelector('.data-tag');
+      const analysisEl = tr.querySelector('.data-analysis');
+      const prevEl = tr.querySelector('.data-prev');
+      let valText = '';
+      if (valEl) {
+        const clone = valEl.cloneNode(true);
+        clone.querySelectorAll('.data-tag, .stale-badge').forEach(el => el.remove());
+        valText = clone.textContent.trim();
+      }
+      const prevText = prevEl ? prevEl.textContent.trim() : '';
+      const dateMatch = prevText.match(/20\d{2}\/\d{2}\/\d{2}/);
+      const asOfDate = dateMatch ? dateMatch[0].replace(/\//g, '-') : '2026-12-10';
+      let tagClass = 'tag-neutral';
+      if (tagEl) {
+        if (tagEl.classList.contains('tag-bull')) tagClass = 'tag-bull';
+        else if (tagEl.classList.contains('tag-bear')) tagClass = 'tag-bear';
+      }
+      items[key] = {
+        asOfDate,
+        val: valText,
+        tag: tagEl ? tagEl.textContent.trim() : '',
+        tagClass,
+        analysis: analysisEl ? analysisEl.textContent.trim() : '',
+        prev: prevText
+      };
+    });
+    return { updatedAt: '2026-12-10', items };
+  }
+
+  function evaluateUsMacroFreshness(data) {
+    const now = new Date();
+    const staleItems = [];
+    if (typeof scheduleCalendars !== 'object' || !data || !data.items) return staleItems;
+    Object.keys(data.items).forEach(key => {
+      const events = scheduleCalendars[key];
+      if (!Array.isArray(events) || !events.length) return;
+      const pastEvents = events.filter(ev => {
+        const t = new Date(ev.iso);
+        return !isNaN(t.getTime()) && t <= now;
+      });
+      if (!pastEvents.length) return;
+      const latestPast = pastEvents[pastEvents.length - 1];
+      const latestReleaseDate = latestPast.iso.slice(0, 10);
+      const asOf = (data.items[key] && data.items[key].asOfDate) || '';
+      if (asOf && latestReleaseDate > asOf) {
+        staleItems.push({ key, name: US_MACRO_ITEM_LABELS[key] || key, latestReleaseDate, asOf });
+      }
+    });
+    return staleItems;
+  }
+
+  function renderUsMacroTable(data, statusMsg) {
+    if (!data || !data.items) return;
+    usMacroCurrentData = data;
+    const staleList = evaluateUsMacroFreshness(data);
+    const staleSet = new Set(staleList.map(x => x.key));
+
+    Object.keys(data.items).forEach(key => {
+      const item = data.items[key];
+      const tr = document.querySelector(`#pane-us-macro tr[data-item="${key}"]`);
+      if (!tr) return;
+      const cell = tr.querySelector('.data-cell');
+      if (!cell) return;
+      const staleHtml = staleSet.has(key)
+        ? '<span class="stale-badge" title="官方最新公布時間已過，建議查核更新">🆕 待查核</span>'
+        : '';
+      const tagHtml = item.tag
+        ? `<span class="data-tag ${escapeMacroHtml(item.tagClass || 'tag-neutral')}">${escapeMacroHtml(item.tag)}</span>`
+        : '';
+      cell.innerHTML = `
+        <div class="data-val">${escapeMacroHtml(item.val)} ${tagHtml}${staleHtml}</div>
+        <p class="data-analysis">${escapeMacroHtml(item.analysis)}</p>
+        <div class="data-prev">${escapeMacroHtml(item.prev)}</div>
+      `;
+    });
+
+    const formattedDate = formatSlashDate(data.updatedAt);
+    const hdr = document.getElementById('usMacroAsOfHeader');
+    if (hdr) hdr.textContent = `（資料基準日：${formattedDate}）`;
+    const badge = document.getElementById('usMacroAsOfBadge');
+    if (badge) badge.textContent = `📅 資料基準日：${formattedDate}`;
+
+    const freshBadge = document.getElementById('usMacroFreshBadge');
+    if (freshBadge) {
+      if (staleList.length === 0) {
+        freshBadge.className = 'sync-pill ok';
+        freshBadge.textContent = '✅ 已涵蓋最近官方公布';
+      } else {
+        freshBadge.className = 'sync-pill warn';
+        const names = staleList.map(x => x.name.split(' ')[0]).join('、');
+        freshBadge.textContent = `⚠️ ${staleList.length} 項已過公布日待查核（${names}）`;
+      }
+    }
+    const msgEl = document.getElementById('usMacroSyncMsg');
+    if (msgEl && statusMsg) msgEl.textContent = statusMsg;
+  }
+
+  async function checkAndUpdateUsMacroData(userTriggered = false, fillModal = false) {
+    const btn = document.getElementById('btnCheckMacroData');
+    if (btn && userTriggered) {
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> 查核同步中...';
+    }
+    let loaded = null;
+    let sourceLabel = '';
+    const nowTime = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+
+    try {
+      const resp = await fetch(`data/us_macro_latest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (resp.ok) {
+        const remote = await resp.json();
+        if (remote && remote.items) {
+          loaded = remote;
+          sourceLabel = `已於 ${nowTime} 同步線上最新官方資料檔（data/us_macro_latest.json）`;
+        }
+      }
+    } catch (e) {}
+
+    let localOverride = null;
+    try {
+      const raw = localStorage.getItem(US_MACRO_STORAGE_KEY);
+      if (raw) localOverride = JSON.parse(raw);
+    } catch (e) {}
+
+    if (localOverride && localOverride.items) {
+      if (!loaded || (localOverride.updatedAt || '') >= (loaded.updatedAt || '')) {
+        loaded = localOverride;
+        sourceLabel = `已於 ${nowTime} 載入本機已更新數據（基準日 ${formatSlashDate(localOverride.updatedAt)}）`;
+      }
+    }
+
+    if (!loaded) {
+      loaded = usMacroCurrentData || readUsMacroFromDom();
+      sourceLabel = userTriggered
+        ? `已於 ${nowTime} 完成內建數據與公布時程查核（本機離線模式）`
+        : '已完成內建數據與官方時程基準查核。';
+    }
+
+    renderUsMacroTable(loaded, sourceLabel);
+    if (fillModal) renderMacroEditorBody();
+
+    if (btn && userTriggered) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>✅</span> 已查核並更新';
+      setTimeout(() => { btn.innerHTML = '<span>📊</span> 查核並更新最新數據'; }, 2200);
+    }
+  }
+
+  function renderMacroEditorBody() {
+    const body = document.getElementById('macroEditorBody');
+    const data = usMacroCurrentData || readUsMacroFromDom();
+    const dateInput = document.getElementById('macroGlobalUpdatedAt');
+    if (dateInput && data.updatedAt) dateInput.value = data.updatedAt;
+    if (!body) return;
+
+    const staleSet = new Set(evaluateUsMacroFreshness(data).map(x => x.key));
+    body.innerHTML = Object.keys(US_MACRO_ITEM_LABELS).map(key => {
+      const item = (data.items && data.items[key]) || { asOfDate: data.updatedAt || '2026-12-10', val: '', tag: '', tagClass: 'tag-neutral', analysis: '', prev: '' };
+      const staleTag = staleSet.has(key) ? '<span class="stale-badge">🆕 已過公布日</span>' : '';
+      return `
+        <div class="macro-edit-card" data-edit-key="${key}">
+          <div class="macro-edit-card-head">
+            <span>${escapeMacroHtml(US_MACRO_ITEM_LABELS[key])} ${staleTag}</span>
+          </div>
+          <div class="macro-edit-row">
+            <label>資料基準日
+              <input type="date" data-field="asOfDate" value="${escapeMacroHtml(item.asOfDate || '')}">
+            </label>
+            <label>標籤樣式
+              <select data-field="tagClass">
+                <option value="tag-bull" ${item.tagClass === 'tag-bull' ? 'selected' : ''}>🟢 利多 / 擴張 (tag-bull)</option>
+                <option value="tag-neutral" ${item.tagClass === 'tag-neutral' ? 'selected' : ''}>🟡 中性 / 觀望 (tag-neutral)</option>
+                <option value="tag-bear" ${item.tagClass === 'tag-bear' ? 'selected' : ''}>🔴 偏鷹 / 警戒 (tag-bear)</option>
+              </select>
+            </label>
+          </div>
+          <div class="macro-edit-row">
+            <label>最新數值
+              <input type="text" data-field="val" value="${escapeMacroHtml(item.val)}">
+            </label>
+            <label>狀態標籤文字
+              <input type="text" data-field="tag" value="${escapeMacroHtml(item.tag)}">
+            </label>
+          </div>
+          <label>分析摘要
+            <textarea data-field="analysis">${escapeMacroHtml(item.analysis)}</textarea>
+          </label>
+          <label>基準日與前值備註
+            <input type="text" data-field="prev" value="${escapeMacroHtml(item.prev)}">
+          </label>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openMacroEditorModal() {
+    if (!usMacroCurrentData) usMacroCurrentData = readUsMacroFromDom();
+    renderMacroEditorBody();
+    const modal = document.getElementById('macroEditorModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function closeMacroEditorModal() {
+    const modal = document.getElementById('macroEditorModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function collectMacroEditorData() {
+    const updatedAt = (document.getElementById('macroGlobalUpdatedAt') && document.getElementById('macroGlobalUpdatedAt').value) || new Date().toISOString().slice(0, 10);
+    const items = {};
+    document.querySelectorAll('#macroEditorBody .macro-edit-card').forEach(card => {
+      const key = card.getAttribute('data-edit-key');
+      items[key] = {
+        asOfDate: card.querySelector('[data-field="asOfDate"]').value,
+        tagClass: card.querySelector('[data-field="tagClass"]').value,
+        val: card.querySelector('[data-field="val"]').value.trim(),
+        tag: card.querySelector('[data-field="tag"]').value.trim(),
+        analysis: card.querySelector('[data-field="analysis"]').value.trim(),
+        prev: card.querySelector('[data-field="prev"]').value.trim()
+      };
+    });
+    return {
+      updatedAt,
+      sourceNote: '使用者查核更新（含資料基準日期）',
+      items
+    };
+  }
+
+  function saveMacroEditorModal() {
+    const updated = collectMacroEditorData();
+    try {
+      localStorage.setItem(US_MACRO_STORAGE_KEY, JSON.stringify(updated));
+    } catch (e) {}
+    renderUsMacroTable(updated, `已手動更新並儲存最新數據（資料基準日：${formatSlashDate(updated.updatedAt)}）`);
+    closeMacroEditorModal();
+  }
+
+  function exportMacroJson() {
+    const updated = collectMacroEditorData();
+    const blob = new Blob([JSON.stringify(updated, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'us_macro_latest.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function resetMacroOverrides() {
+    try { localStorage.removeItem(US_MACRO_STORAGE_KEY); } catch (e) {}
+    usMacroCurrentData = null;
+    checkAndUpdateUsMacroData(true, true);
+  }
+
+  function copyAiMacroPrompt() {
+    const today = new Date().toISOString().slice(0, 10);
+    const stale = evaluateUsMacroFreshness(usMacroCurrentData || readUsMacroFromDom());
+    const focus = stale.length
+      ? `（優先查核已過公布日項目：${stale.map(x => x.name).join('、')}）`
+      : '（請完整查核 FOMC、CPI、GDP、ADP、NFP、ISM、PCE、2Y-Fed 利差、HY OAS、ERP）';
+    const prompt = `請幫我查核截至 ${today} 的美國總經最新官方已公布數據${focus}，更新 data/us_macro_latest.json、index.html 與 lite.html（並加上最新資料基準日期），完成後 git commit 並推送到 GitHub Pages。`;
+    const hint = document.getElementById('macroEditorHint');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(prompt).then(() => {
+        if (hint) hint.textContent = '✅ 已複製 AI 查核更新指令！可直接貼給 Antigravity 一鍵自動更新並推送上線。';
+      });
+    } else {
+      window.prompt('請複製以下 AI 查核更新指令：', prompt);
+    }
+  }
+
+  if (document.readyState !== 'loading') {
+    checkAndUpdateUsMacroData(false);
+  } else {
+    document.addEventListener('DOMContentLoaded', () => checkAndUpdateUsMacroData(false));
+  }
 
 </script>
 </body>
