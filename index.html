@@ -3085,9 +3085,11 @@
     if (tBtn) {
       tBtn.innerHTML = theme === 'light' ? '🌙 深色' : '☀️ 淺色';
     }
-    if (typeof renderNineRingsSvg === 'function') {
-      renderNineRingsSvg();
-    }
+    try {
+      if (window.__nrInitialized && typeof renderNineRingsSvg === 'function') {
+        renderNineRingsSvg();
+      }
+    } catch (e) {}
   }
 
   function toggleTheme() {
@@ -3489,9 +3491,15 @@
 
   function initNineRingsDashboard() {
     if (!document.getElementById('nrSvg')) return;
+    window.__nrInitialized = true;
     renderNineRingsSvg();
     renderNineRingsPanel();
     renderNineRingsScenarios();
+  }
+
+  // 確保無論腳本在 DOMContentLoaded 前後執行都能正常初始化九環儀表板
+  if (document.readyState !== 'loading') {
+    initNineRingsDashboard();
   }
 
 </script>
